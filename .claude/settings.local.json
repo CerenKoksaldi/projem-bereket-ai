@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Get-ChildItem c:\\\\Users\\\\ceren\\\\projem -Recurse -File | Select-Object @{n='Path';e={$_.FullName.Replace\\('c:\\\\Users\\\\ceren\\\\projem\\\\',''\\)}} | Sort-Object Path)",
+      "PowerShell(Get-ChildItem -Path 'c:\\\\Users\\\\ceren\\\\projem' -Recurse -File | ForEach-Object { $_.FullName.Replace\\('c:\\\\Users\\\\ceren\\\\projem\\\\',''\\) } | Sort-Object)",
+      "PowerShell(Get-ChildItem \"C:\\\\Users\\\\ceren\\\\BereketAI\" -MaxDepth 1 | Format-Table Name, @{Label=\"Type\"; Expression={if \\($_.PSIsContainer\\) {\"DIR\"} else {\"FILE\"}}} -AutoSize)",
+      "PowerShell(Get-ChildItem \"C:\\\\Users\\\\ceren\\\\BereketAI\" | Where-Object { $_.PSIsContainer -or $_.Name -notmatch '^\\\\.' } | Format-Table Name, @{Label=\"Type\"; Expression={if \\($_.PSIsContainer\\) {\"DIR\"} else {\"FILE\"}}} -AutoSize)",
+      "PowerShell(ls \"C:\\\\Users\\\\ceren\\\\BereketAI\" | Where-Object { -not $_.PSIsContainer })",
+      "PowerShell(python -m pip freeze 2>&1)",
+      "PowerShell(head -30)",
+      "PowerShell(python -m pip freeze)",
+      "PowerShell(python -m pip list)",
+      "PowerShell(& \"C:\\\\Users\\\\ceren\\\\BereketAI\\\\.venv\\\\Scripts\\\\python.exe\" -m pip list)",
+      "PowerShell(Start-Process 'http://localhost:3000/')",
+      "PowerShell(\"Tarayicida http://localhost:3000 acildi.\")"
+    ]
+  }
+}

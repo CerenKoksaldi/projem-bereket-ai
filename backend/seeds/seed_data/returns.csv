@@ -1,0 +1,26 @@
+return_id,order_id,product_id,customer_id,return_date,reason_code,reason_detail,quantity_returned,refund_amount_tl,refund_method,refund_status,customer_sentiment,resolved_at
+RET-0001,ORD-20240414-0007,MUM-026,USR-0177,2024-04-21,hasarlı_kargo,Kargo sırasında mum kırılmış geldi.,1,258.57,mağaza_kredisi,tamamlandı,nötr,2024-04-24
+RET-0002,ORD-20241102-0439,MUM-003,USR-0331,2024-11-20,beklentiyi_karşılamadı,Boyutu beklediğimden küçüktü.,1,274.53,mağaza_kredisi,beklemede,nötr,2024-11-21
+RET-0003,ORD-20240117-0393,MUM-023,USR-0356,2024-01-30,diğer,Vazgeçtim.,1,255.29,iade_ödeme,tamamlandı,anlayışlı,2024-02-01
+RET-0004,ORD-20240518-0141,MUM-029,USR-0010,2024-05-23,diğer,Vazgeçtim.,1,106.2,iade_ödeme,beklemede,anlayışlı,2024-05-27
+RET-0005,ORD-20240716-0029,MUM-025,USR-0269,2024-07-30,beklentiyi_karşılamadı,Boyutu beklediğimden küçüktü.,1,285.6,mağaza_kredisi,beklemede,anlayışlı,2024-08-02
+RET-0006,ORD-20240903-0390,MUM-026,USR-0154,2024-09-17,beklentiyi_karşılamadı,Boyutu beklediğimden küçüktü.,1,258.57,mağaza_kredisi,tamamlandı,sinirli,2024-09-21
+RET-0007,ORD-20240204-0479,MUM-019,USR-0193,2024-02-13,hasarlı_kargo,Kargo sırasında mum kırılmış geldi.,1,100.54,iade_ödeme,tamamlandı,anlayışlı,2024-02-17
+RET-0008,ORD-20240204-0199,MUM-006,USR-0295,2024-02-20,hasarlı_kargo,Kargo sırasında mum kırılmış geldi.,1,258.74,iade_ödeme,tamamlandı,sinirli,2024-02-23
+RET-0009,ORD-20240329-0250,MUM-011,USR-0056,2024-04-05,beklentiyi_karşılamadı,Boyutu beklediğimden küçüktü.,1,226.92,değişim,tamamlandı,sinirli,2024-04-09
+RET-0010,ORD-20231222-0343,MUM-006,USR-0104,2024-01-03,hasarlı_kargo,Kargo sırasında mum kırılmış geldi.,1,258.74,değişim,tamamlandı,nötr,2024-01-05
+RET-0011,ORD-20231225-0422,MUM-008,USR-0239,2024-01-01,hasarlı_kargo,Kargo sırasında mum kırılmış geldi.,1,161.66,mağaza_kredisi,tamamlandı,anlayışlı,2024-01-03
+RET-0012,ORD-20240427-0005,MUM-014,USR-0033,2024-05-11,beklentiyi_karşılamadı,Boyutu beklediğimden küçüktü.,1,116.01,iade_ödeme,beklemede,nötr,2024-05-12
+RET-0013,ORD-20231230-0254,MUM-014,USR-0328,2024-01-04,koku_beğenilmedi,Kokusu bana çok ağır geldi.,1,116.01,mağaza_kredisi,beklemede,sinirli,2024-01-05
+RET-0014,ORD-20240620-0277,MUM-010,USR-0147,2024-06-30,diğer,Vazgeçtim.,1,321.2,mağaza_kredisi,tamamlandı,anlayışlı,2024-07-05
+RET-0015,ORD-20240613-0170,MUM-021,USR-0022,2024-06-21,beklentiyi_karşılamadı,Boyutu beklediğimden küçüktü.,1,248.76,değişim,tamamlandı,sinirli,2024-06-26
+RET-0016,ORD-20240929-0165,MUM-030,USR-0350,2024-10-05,yanlış_ürün,Yanlış ürün gönderilmiş.,1,149.89,değişim,beklemede,nötr,2024-10-09
+RET-0017,ORD-20240501-0281,MUM-002,USR-0137,2024-05-18,beklentiyi_karşılamadı,Boyutu beklediğimden küçüktü.,1,123.42,değişim,tamamlandı,nötr,2024-05-20
+RET-0018,ORD-20231231-0045,MUM-001,USR-0178,2024-01-12,koku_beğenilmedi,Kokusu bana çok ağır geldi.,1,259.86,mağaza_kredisi,beklemede,nötr,
+RET-0019,ORD-20231227-0435,MUM-004,USR-0017,2024-01-10,beklentiyi_karşılamadı,Boyutu beklediğimden küçüktü.,1,131.21,mağaza_kredisi,tamamlandı,sinirli,2024-01-14
+RET-0020,ORD-20240716-0146,MUM-020,USR-0054,2024-07-25,hasarlı_kargo,Kargo sırasında mum kırılmış geldi.,1,283.93,iade_ödeme,beklemede,nötr,2024-07-30
+RET-0021,ORD-20231116-0355,MUM-008,USR-0305,2023-12-02,beklentiyi_karşılamadı,Boyutu beklediğimden küçüktü.,1,161.66,değişim,tamamlandı,anlayışlı,2023-12-07
+RET-0022,ORD-20240211-0089,MUM-025,USR-0313,2024-02-16,beklentiyi_karşılamadı,Boyutu beklediğimden küçüktü.,1,285.6,iade_ödeme,beklemede,anlayışlı,2024-02-18
+RET-0023,ORD-20231119-0418,MUM-011,USR-0265,2023-11-29,yanlış_ürün,Yanlış ürün gönderilmiş.,1,226.92,değişim,tamamlandı,nötr,
+RET-0024,ORD-20240324-0295,MUM-012,USR-0225,2024-03-28,beklentiyi_karşılamadı,Boyutu beklediğimden küçüktü.,1,159.86,mağaza_kredisi,beklemede,sinirli,2024-03-31
+RET-0025,ORD-20241114-0109,MUM-013,USR-0110,2024-11-23,yanlış_ürün,Yanlış ürün gönderilmiş.,1,231.92,değişim,beklemede,sinirli,2024-11-25
