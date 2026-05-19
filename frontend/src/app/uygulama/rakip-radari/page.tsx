@@ -1,9 +1,9 @@
 "use client";
 
-import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Radar } from "lucide-react";
 import { api } from "@/lib/api/client";
+import { usePageState } from "@/contexts/page-state-context";
 import { ProductPicker } from "@/components/features/competitor/product-picker";
 import { ComparisonChart } from "@/components/features/competitor/comparison-chart";
 import { StrategyCard } from "@/components/features/competitor/strategy-card";
@@ -72,7 +72,7 @@ function ErrorState({ onRetry }: { onRetry: () => void }) {
 // ─── Page ─────────────────────────────────────────────────────────────────────
 
 export default function RakipRadariPage() {
-  const [selectedId, setSelectedId] = useState<number | null>(null);
+  const { competitorSelectedId: selectedId, setCompetitorSelectedId: setSelectedId } = usePageState();
 
   const {
     data,

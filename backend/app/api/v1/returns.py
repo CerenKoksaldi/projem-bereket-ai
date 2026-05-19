@@ -9,6 +9,7 @@ from app.db.models.return_item import ReturnItem
 from app.db.session import get_db
 from app.schemas.page import Page
 from app.schemas.return_item import ReturnFilterParams, ReturnRead
+from app.services.active_profile import CurrentProfileId
 
 router = APIRouter(prefix="/returns", tags=["returns"])
 
@@ -37,11 +38,12 @@ def _build_return_read(ret: ReturnItem) -> ReturnRead:
 
 @router.get("", response_model=Page[ReturnRead])
 async def list_returns(
+    profile_id: CurrentProfileId,
     params: ReturnFilterParams = Depends(),
     db: AsyncSession = Depends(get_db),
 ) -> Page[ReturnRead]:
     """Return a paginated list of customer returns, sorted by return_date DESC."""
-    base_query = select(ReturnItem)
+    base_query = select(ReturnItem).where(ReturnItem.business_profile_id == profile_id)
 
     if params.reason_code is not None:
         base_query = base_query.where(ReturnItem.reason_code == params.reason_code)

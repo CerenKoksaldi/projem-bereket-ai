@@ -12,5 +12,5 @@ class Page(BaseModel, Generic[T]):
 
     items: list[T]
     total: int = Field(..., description="Total matching rows (without limit/offset).")
-    limit: int = Field(..., ge=1, le=200)
+    limit: int = Field(..., ge=1, le=500)
     offset: int = Field(..., ge=0)

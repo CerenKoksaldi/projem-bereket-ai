@@ -11,9 +11,11 @@ as the original v1 implementation.
 
 from __future__ import annotations
 
+from app.ai.prompts._uslup_guard import USLUP_GUARD
+
 TEMPLATE_ID = "ana-panel-ozeti"
 TEMPLATE_VERSION = "2026-05-14"
-DEFAULT_MAX_TOKENS = 512
+DEFAULT_MAX_TOKENS = 500
 DEFAULT_TEMPERATURE = 0.3
 
 # Period label mapping: period key → Turkish display label
@@ -44,6 +46,7 @@ def build_prompt(
         A single string ready to pass as a ``user`` role message to Groq.
     """
     return (
+        USLUP_GUARD + "\n\n"
         f"Sen 'BereketAI'sın. İşletme sahibi panele girdiği anda ona "
         f"{period_label} verilerine dayanarak hızlı bir durum özeti vereceksin.\n"
         "\n"

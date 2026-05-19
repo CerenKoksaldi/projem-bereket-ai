@@ -1,46 +1,70 @@
 ﻿source_site,product_name,price_tl,description,scent,materials,rating_avg,rating_count,stock_quantity,category
-rakip1.com,Rakip1 Aromaterapi Mumu 1,116.74,rakip1.com özel üretimi aromaterapi kategorisinde vanilya kokulu harika bir mum.,vanilya,parafin | pamuk fitil,3.3,702,139,aromaterapi
-rakip1.com,Rakip1 Aromaterapi Mumu 2,87.97,rakip1.com özel üretimi aromaterapi kategorisinde okaliptüs kokulu harika bir mum.,okaliptüs,parafin | pamuk fitil,3.0,527,6,aromaterapi
-rakip1.com,Rakip1 Dekoratif Mumu 3,108.49,rakip1.com özel üretimi dekoratif kategorisinde yasemin kokulu harika bir mum.,yasemin,parafin | pamuk fitil,3.7,613,71,dekoratif
-rakip1.com,Rakip1 Aromaterapi Mumu 4,122.52,rakip1.com özel üretimi aromaterapi kategorisinde tarçın kokulu harika bir mum.,tarçın,soya karışımı | pamuk fitil,3.8,169,55,aromaterapi
-rakip1.com,Rakip1 Hediyelik Mumu 5,58.35,rakip1.com özel üretimi hediyelik kategorisinde vanilya kokulu harika bir mum.,vanilya,soya karışımı | pamuk fitil,3.1,54,117,hediyelik
-rakip1.com,Rakip1 Aromaterapi Mumu 6,57.09,rakip1.com özel üretimi aromaterapi kategorisinde sandal ağacı kokulu harika bir mum.,sandal ağacı,soya karışımı | pamuk fitil,3.4,731,17,aromaterapi
-rakip1.com,Rakip1 Aromaterapi Mumu 7,70.51,rakip1.com özel üretimi aromaterapi kategorisinde yasemin kokulu harika bir mum.,yasemin,parafin | pamuk fitil,3.3,113,97,aromaterapi
-rakip1.com,Rakip1 Hediyelik Mumu 8,107.21,rakip1.com özel üretimi hediyelik kategorisinde sandal ağacı kokulu harika bir mum.,sandal ağacı,soya karışımı | pamuk fitil,3.4,224,68,hediyelik
-rakip1.com,Rakip1 Aromaterapi Mumu 9,107.15,rakip1.com özel üretimi aromaterapi kategorisinde okaliptüs kokulu harika bir mum.,okaliptüs,parafin | pamuk fitil,3.6,483,97,aromaterapi
-rakip1.com,Rakip1 Hediyelik Mumu 10,111.93,rakip1.com özel üretimi hediyelik kategorisinde yasemin kokulu harika bir mum.,yasemin,soya karışımı | pamuk fitil,3.3,244,8,hediyelik
-rakip1.com,Rakip1 Hediyelik Mumu 11,74.1,rakip1.com özel üretimi hediyelik kategorisinde sandal ağacı kokulu harika bir mum.,sandal ağacı,soya karışımı | pamuk fitil,3.3,681,127,hediyelik
-rakip1.com,Rakip1 Sezonluk Mumu 12,91.3,rakip1.com özel üretimi sezonluk kategorisinde yasemin kokulu harika bir mum.,yasemin,parafin | pamuk fitil,3.3,774,149,sezonluk
-rakip1.com,Rakip1 Sezonluk Mumu 13,85.95,rakip1.com özel üretimi sezonluk kategorisinde okaliptüs kokulu harika bir mum.,okaliptüs,parafin | pamuk fitil,3.3,103,12,sezonluk
-rakip1.com,Rakip1 Aromaterapi Mumu 14,106.47,rakip1.com özel üretimi aromaterapi kategorisinde lavanta kokulu harika bir mum.,lavanta,soya karışımı | pamuk fitil,4.0,404,97,aromaterapi
-rakip1.com,Rakip1 Sezonluk Mumu 15,72.63,rakip1.com özel üretimi sezonluk kategorisinde okaliptüs kokulu harika bir mum.,okaliptüs,parafin | pamuk fitil,3.7,708,137,sezonluk
-rakip2.com,Rakip2 Hediyelik Mumu 1,410.24,rakip2.com özel üretimi hediyelik kategorisinde tarçın kokulu harika bir mum.,tarçın,balmumu | ahşap fitil,4.4,474,0,hediyelik
-rakip2.com,Rakip2 Hediyelik Mumu 2,440.49,rakip2.com özel üretimi hediyelik kategorisinde okaliptüs kokulu harika bir mum.,okaliptüs,soya balmumu | pamuk fitil,4.6,664,129,hediyelik
-rakip2.com,Rakip2 Dekoratif Mumu 3,343.48,rakip2.com özel üretimi dekoratif kategorisinde lavanta kokulu harika bir mum.,lavanta,soya balmumu | pamuk fitil,4.4,510,4,dekoratif
-rakip2.com,Rakip2 Aromaterapi Mumu 4,469.68,rakip2.com özel üretimi aromaterapi kategorisinde gül kokulu harika bir mum.,gül,balmumu | ahşap fitil,4.8,69,61,aromaterapi
-rakip2.com,Rakip2 Aromaterapi Mumu 5,432.98,rakip2.com özel üretimi aromaterapi kategorisinde vanilya kokulu harika bir mum.,vanilya,soya balmumu | ahşap fitil,4.8,685,121,aromaterapi
-rakip2.com,Rakip2 Dekoratif Mumu 6,381.92,rakip2.com özel üretimi dekoratif kategorisinde gül kokulu harika bir mum.,gül,soya balmumu | ahşap fitil,4.7,740,79,dekoratif
-rakip2.com,Rakip2 Sezonluk Mumu 7,412.47,rakip2.com özel üretimi sezonluk kategorisinde yasemin kokulu harika bir mum.,yasemin,balmumu | ahşap fitil,4.6,263,57,sezonluk
-rakip2.com,Rakip2 Aromaterapi Mumu 8,255.26,rakip2.com özel üretimi aromaterapi kategorisinde gül kokulu harika bir mum.,gül,soya balmumu | ahşap fitil,4.6,82,15,aromaterapi
-rakip2.com,Rakip2 Dekoratif Mumu 9,476.36,rakip2.com özel üretimi dekoratif kategorisinde vanilya kokulu harika bir mum.,vanilya,soya balmumu | ahşap fitil,4.8,295,124,dekoratif
-rakip2.com,Rakip2 Dekoratif Mumu 10,283.08,rakip2.com özel üretimi dekoratif kategorisinde okaliptüs kokulu harika bir mum.,okaliptüs,balmumu | ahşap fitil,4.9,494,104,dekoratif
-rakip2.com,Rakip2 Dekoratif Mumu 11,274.23,rakip2.com özel üretimi dekoratif kategorisinde vanilya kokulu harika bir mum.,vanilya,balmumu | pamuk fitil,4.6,488,13,dekoratif
-rakip2.com,Rakip2 Aromaterapi Mumu 12,350.66,rakip2.com özel üretimi aromaterapi kategorisinde vanilya kokulu harika bir mum.,vanilya,soya balmumu | ahşap fitil,4.5,206,48,aromaterapi
-rakip2.com,Rakip2 Sezonluk Mumu 13,355.47,rakip2.com özel üretimi sezonluk kategorisinde lavanta kokulu harika bir mum.,lavanta,soya balmumu | ahşap fitil,4.5,463,140,sezonluk
-rakip2.com,Rakip2 Aromaterapi Mumu 14,413.04,rakip2.com özel üretimi aromaterapi kategorisinde vanilya kokulu harika bir mum.,vanilya,soya balmumu | ahşap fitil,4.6,781,60,aromaterapi
-rakip2.com,Rakip2 Dekoratif Mumu 15,371.41,rakip2.com özel üretimi dekoratif kategorisinde sandal ağacı kokulu harika bir mum.,sandal ağacı,balmumu | ahşap fitil,4.4,178,97,dekoratif
-rakip3.com,Rakip3 Aromaterapi Mumu 1,162.43,rakip3.com özel üretimi aromaterapi kategorisinde sandal ağacı kokulu harika bir mum.,sandal ağacı,parafin | pamuk fitil,4.4,443,142,aromaterapi
-rakip3.com,Rakip3 Sezonluk Mumu 2,150.38,rakip3.com özel üretimi sezonluk kategorisinde lavanta kokulu harika bir mum.,lavanta,soya balmumu | pamuk fitil,4.0,775,80,sezonluk
-rakip3.com,Rakip3 Aromaterapi Mumu 3,213.47,rakip3.com özel üretimi aromaterapi kategorisinde vanilya kokulu harika bir mum.,vanilya,soya balmumu | pamuk fitil,4.2,530,20,aromaterapi
-rakip3.com,Rakip3 Dekoratif Mumu 4,215.21,rakip3.com özel üretimi dekoratif kategorisinde vanilya kokulu harika bir mum.,vanilya,soya balmumu | pamuk fitil,4.3,132,145,dekoratif
-rakip3.com,Rakip3 Dekoratif Mumu 5,215.12,rakip3.com özel üretimi dekoratif kategorisinde okaliptüs kokulu harika bir mum.,okaliptüs,parafin | pamuk fitil,4.3,277,52,dekoratif
-rakip3.com,Rakip3 Hediyelik Mumu 6,162.5,rakip3.com özel üretimi hediyelik kategorisinde lavanta kokulu harika bir mum.,lavanta,parafin | pamuk fitil,3.9,333,18,hediyelik
-rakip3.com,Rakip3 Aromaterapi Mumu 7,219.39,rakip3.com özel üretimi aromaterapi kategorisinde sandal ağacı kokulu harika bir mum.,sandal ağacı,soya balmumu | pamuk fitil,4.3,560,54,aromaterapi
-rakip3.com,Rakip3 Hediyelik Mumu 8,269.32,rakip3.com özel üretimi hediyelik kategorisinde lavanta kokulu harika bir mum.,lavanta,soya balmumu | pamuk fitil,4.5,301,40,hediyelik
-rakip3.com,Rakip3 Sezonluk Mumu 9,206.91,rakip3.com özel üretimi sezonluk kategorisinde tarçın kokulu harika bir mum.,tarçın,soya balmumu | pamuk fitil,4.0,689,26,sezonluk
-rakip3.com,Rakip3 Dekoratif Mumu 10,138.47,rakip3.com özel üretimi dekoratif kategorisinde gül kokulu harika bir mum.,gül,soya balmumu | pamuk fitil,3.9,298,53,dekoratif
-rakip3.com,Rakip3 Hediyelik Mumu 11,230.0,rakip3.com özel üretimi hediyelik kategorisinde lavanta kokulu harika bir mum.,lavanta,parafin | pamuk fitil,4.5,62,23,hediyelik
-rakip3.com,Rakip3 Sezonluk Mumu 12,164.27,rakip3.com özel üretimi sezonluk kategorisinde tarçın kokulu harika bir mum.,tarçın,soya balmumu | pamuk fitil,3.8,175,113,sezonluk
-rakip3.com,Rakip3 Sezonluk Mumu 13,121.55,rakip3.com özel üretimi sezonluk kategorisinde okaliptüs kokulu harika bir mum.,okaliptüs,soya balmumu | pamuk fitil,3.9,388,149,sezonluk
-rakip3.com,Rakip3 Dekoratif Mumu 14,140.39,rakip3.com özel üretimi dekoratif kategorisinde sandal ağacı kokulu harika bir mum.,sandal ağacı,soya balmumu | pamuk fitil,4.0,225,63,dekoratif
-rakip3.com,Rakip3 Aromaterapi Mumu 15,244.82,rakip3.com özel üretimi aromaterapi kategorisinde gül kokulu harika bir mum.,gül,parafin | pamuk fitil,4.5,252,41,aromaterapi
+doga-mumlari.com,Doğa Mumları Atölyesi Aromaterapi Mumu 1,116.74,doga-mumlari.com özel üretimi aromaterapi kategorisinde vanilya kokulu harika bir mum.,vanilya,parafin | pamuk fitil,3.3,702,139,aromaterapi
+doga-mumlari.com,Doğa Mumları Atölyesi Aromaterapi Mumu 2,87.97,doga-mumlari.com özel üretimi aromaterapi kategorisinde okaliptüs kokulu harika bir mum.,okaliptüs,parafin | pamuk fitil,3.0,527,6,aromaterapi
+doga-mumlari.com,Doğa Mumları Atölyesi Dekoratif Mumu 3,108.49,doga-mumlari.com özel üretimi dekoratif kategorisinde yasemin kokulu harika bir mum.,yasemin,parafin | pamuk fitil,3.7,613,71,dekoratif
+doga-mumlari.com,Doğa Mumları Atölyesi Aromaterapi Mumu 4,122.52,doga-mumlari.com özel üretimi aromaterapi kategorisinde tarçın kokulu harika bir mum.,tarçın,soya karışımı | pamuk fitil,3.8,169,55,aromaterapi
+doga-mumlari.com,Doğa Mumları Atölyesi Hediyelik Mumu 5,58.35,doga-mumlari.com özel üretimi hediyelik kategorisinde vanilya kokulu harika bir mum.,vanilya,soya karışımı | pamuk fitil,3.1,54,117,hediyelik
+doga-mumlari.com,Doğa Mumları Atölyesi Aromaterapi Mumu 6,57.09,doga-mumlari.com özel üretimi aromaterapi kategorisinde sandal ağacı kokulu harika bir mum.,sandal ağacı,soya karışımı | pamuk fitil,3.4,731,17,aromaterapi
+doga-mumlari.com,Doğa Mumları Atölyesi Aromaterapi Mumu 7,70.51,doga-mumlari.com özel üretimi aromaterapi kategorisinde yasemin kokulu harika bir mum.,yasemin,parafin | pamuk fitil,3.3,113,97,aromaterapi
+doga-mumlari.com,Doğa Mumları Atölyesi Hediyelik Mumu 8,107.21,doga-mumlari.com özel üretimi hediyelik kategorisinde sandal ağacı kokulu harika bir mum.,sandal ağacı,soya karışımı | pamuk fitil,3.4,224,68,hediyelik
+doga-mumlari.com,Doğa Mumları Atölyesi Aromaterapi Mumu 9,107.15,doga-mumlari.com özel üretimi aromaterapi kategorisinde okaliptüs kokulu harika bir mum.,okaliptüs,parafin | pamuk fitil,3.6,483,97,aromaterapi
+doga-mumlari.com,Doğa Mumları Atölyesi Hediyelik Mumu 10,111.93,doga-mumlari.com özel üretimi hediyelik kategorisinde yasemin kokulu harika bir mum.,yasemin,soya karışımı | pamuk fitil,3.3,244,8,hediyelik
+doga-mumlari.com,Doğa Mumları Atölyesi Hediyelik Mumu 11,74.1,doga-mumlari.com özel üretimi hediyelik kategorisinde sandal ağacı kokulu harika bir mum.,sandal ağacı,soya karışımı | pamuk fitil,3.3,681,127,hediyelik
+doga-mumlari.com,Doğa Mumları Atölyesi Sezonluk Mumu 12,91.3,doga-mumlari.com özel üretimi sezonluk kategorisinde yasemin kokulu harika bir mum.,yasemin,parafin | pamuk fitil,3.3,774,149,sezonluk
+doga-mumlari.com,Doğa Mumları Atölyesi Sezonluk Mumu 13,85.95,doga-mumlari.com özel üretimi sezonluk kategorisinde okaliptüs kokulu harika bir mum.,okaliptüs,parafin | pamuk fitil,3.3,103,12,sezonluk
+doga-mumlari.com,Doğa Mumları Atölyesi Aromaterapi Mumu 14,106.47,doga-mumlari.com özel üretimi aromaterapi kategorisinde lavanta kokulu harika bir mum.,lavanta,soya karışımı | pamuk fitil,4.0,404,97,aromaterapi
+doga-mumlari.com,Doğa Mumları Atölyesi Sezonluk Mumu 15,72.63,doga-mumlari.com özel üretimi sezonluk kategorisinde okaliptüs kokulu harika bir mum.,okaliptüs,parafin | pamuk fitil,3.7,708,137,sezonluk
+aykokulu.com.tr,Ay Kokulu Mum Hediyelik Mumu 1,410.24,aykokulu.com.tr özel üretimi hediyelik kategorisinde tarçın kokulu harika bir mum.,tarçın,balmumu | ahşap fitil,4.4,474,0,hediyelik
+aykokulu.com.tr,Ay Kokulu Mum Hediyelik Mumu 2,440.49,aykokulu.com.tr özel üretimi hediyelik kategorisinde okaliptüs kokulu harika bir mum.,okaliptüs,soya balmumu | pamuk fitil,4.6,664,129,hediyelik
+aykokulu.com.tr,Ay Kokulu Mum Dekoratif Mumu 3,343.48,aykokulu.com.tr özel üretimi dekoratif kategorisinde lavanta kokulu harika bir mum.,lavanta,soya balmumu | pamuk fitil,4.4,510,4,dekoratif
+aykokulu.com.tr,Ay Kokulu Mum Aromaterapi Mumu 4,469.68,aykokulu.com.tr özel üretimi aromaterapi kategorisinde gül kokulu harika bir mum.,gül,balmumu | ahşap fitil,4.8,69,61,aromaterapi
+aykokulu.com.tr,Ay Kokulu Mum Aromaterapi Mumu 5,432.98,aykokulu.com.tr özel üretimi aromaterapi kategorisinde vanilya kokulu harika bir mum.,vanilya,soya balmumu | ahşap fitil,4.8,685,121,aromaterapi
+aykokulu.com.tr,Ay Kokulu Mum Dekoratif Mumu 6,381.92,aykokulu.com.tr özel üretimi dekoratif kategorisinde gül kokulu harika bir mum.,gül,soya balmumu | ahşap fitil,4.7,740,79,dekoratif
+aykokulu.com.tr,Ay Kokulu Mum Sezonluk Mumu 7,412.47,aykokulu.com.tr özel üretimi sezonluk kategorisinde yasemin kokulu harika bir mum.,yasemin,balmumu | ahşap fitil,4.6,263,57,sezonluk
+aykokulu.com.tr,Ay Kokulu Mum Aromaterapi Mumu 8,255.26,aykokulu.com.tr özel üretimi aromaterapi kategorisinde gül kokulu harika bir mum.,gül,soya balmumu | ahşap fitil,4.6,82,15,aromaterapi
+aykokulu.com.tr,Ay Kokulu Mum Dekoratif Mumu 9,476.36,aykokulu.com.tr özel üretimi dekoratif kategorisinde vanilya kokulu harika bir mum.,vanilya,soya balmumu | ahşap fitil,4.8,295,124,dekoratif
+aykokulu.com.tr,Ay Kokulu Mum Dekoratif Mumu 10,283.08,aykokulu.com.tr özel üretimi dekoratif kategorisinde okaliptüs kokulu harika bir mum.,okaliptüs,balmumu | ahşap fitil,4.9,494,104,dekoratif
+aykokulu.com.tr,Ay Kokulu Mum Dekoratif Mumu 11,274.23,aykokulu.com.tr özel üretimi dekoratif kategorisinde vanilya kokulu harika bir mum.,vanilya,balmumu | pamuk fitil,4.6,488,13,dekoratif
+aykokulu.com.tr,Ay Kokulu Mum Aromaterapi Mumu 12,350.66,aykokulu.com.tr özel üretimi aromaterapi kategorisinde vanilya kokulu harika bir mum.,vanilya,soya balmumu | ahşap fitil,4.5,206,48,aromaterapi
+aykokulu.com.tr,Ay Kokulu Mum Sezonluk Mumu 13,355.47,aykokulu.com.tr özel üretimi sezonluk kategorisinde lavanta kokulu harika bir mum.,lavanta,soya balmumu | ahşap fitil,4.5,463,140,sezonluk
+aykokulu.com.tr,Ay Kokulu Mum Aromaterapi Mumu 14,413.04,aykokulu.com.tr özel üretimi aromaterapi kategorisinde vanilya kokulu harika bir mum.,vanilya,soya balmumu | ahşap fitil,4.6,781,60,aromaterapi
+aykokulu.com.tr,Ay Kokulu Mum Dekoratif Mumu 15,371.41,aykokulu.com.tr özel üretimi dekoratif kategorisinde sandal ağacı kokulu harika bir mum.,sandal ağacı,balmumu | ahşap fitil,4.4,178,97,dekoratif
+samdanatolye.com,Şamdan Atölye Aromaterapi Mumu 1,162.43,samdanatolye.com özel üretimi aromaterapi kategorisinde sandal ağacı kokulu harika bir mum.,sandal ağacı,parafin | pamuk fitil,4.4,443,142,aromaterapi
+samdanatolye.com,Şamdan Atölye Sezonluk Mumu 2,150.38,samdanatolye.com özel üretimi sezonluk kategorisinde lavanta kokulu harika bir mum.,lavanta,soya balmumu | pamuk fitil,4.0,775,80,sezonluk
+samdanatolye.com,Şamdan Atölye Aromaterapi Mumu 3,213.47,samdanatolye.com özel üretimi aromaterapi kategorisinde vanilya kokulu harika bir mum.,vanilya,soya balmumu | pamuk fitil,4.2,530,20,aromaterapi
+samdanatolye.com,Şamdan Atölye Dekoratif Mumu 4,215.21,samdanatolye.com özel üretimi dekoratif kategorisinde vanilya kokulu harika bir mum.,vanilya,soya balmumu | pamuk fitil,4.3,132,145,dekoratif
+samdanatolye.com,Şamdan Atölye Dekoratif Mumu 5,215.12,samdanatolye.com özel üretimi dekoratif kategorisinde okaliptüs kokulu harika bir mum.,okaliptüs,parafin | pamuk fitil,4.3,277,52,dekoratif
+samdanatolye.com,Şamdan Atölye Hediyelik Mumu 6,162.5,samdanatolye.com özel üretimi hediyelik kategorisinde lavanta kokulu harika bir mum.,lavanta,parafin | pamuk fitil,3.9,333,18,hediyelik
+samdanatolye.com,Şamdan Atölye Aromaterapi Mumu 7,219.39,samdanatolye.com özel üretimi aromaterapi kategorisinde sandal ağacı kokulu harika bir mum.,sandal ağacı,soya balmumu | pamuk fitil,4.3,560,54,aromaterapi
+samdanatolye.com,Şamdan Atölye Hediyelik Mumu 8,269.32,samdanatolye.com özel üretimi hediyelik kategorisinde lavanta kokulu harika bir mum.,lavanta,soya balmumu | pamuk fitil,4.5,301,40,hediyelik
+samdanatolye.com,Şamdan Atölye Sezonluk Mumu 9,206.91,samdanatolye.com özel üretimi sezonluk kategorisinde tarçın kokulu harika bir mum.,tarçın,soya balmumu | pamuk fitil,4.0,689,26,sezonluk
+samdanatolye.com,Şamdan Atölye Dekoratif Mumu 10,138.47,samdanatolye.com özel üretimi dekoratif kategorisinde gül kokulu harika bir mum.,gül,soya balmumu | pamuk fitil,3.9,298,53,dekoratif
+samdanatolye.com,Şamdan Atölye Hediyelik Mumu 11,230.0,samdanatolye.com özel üretimi hediyelik kategorisinde lavanta kokulu harika bir mum.,lavanta,parafin | pamuk fitil,4.5,62,23,hediyelik
+samdanatolye.com,Şamdan Atölye Sezonluk Mumu 12,164.27,samdanatolye.com özel üretimi sezonluk kategorisinde tarçın kokulu harika bir mum.,tarçın,soya balmumu | pamuk fitil,3.8,175,113,sezonluk
+samdanatolye.com,Şamdan Atölye Sezonluk Mumu 13,121.55,samdanatolye.com özel üretimi sezonluk kategorisinde okaliptüs kokulu harika bir mum.,okaliptüs,soya balmumu | pamuk fitil,3.9,388,149,sezonluk
+samdanatolye.com,Şamdan Atölye Dekoratif Mumu 14,140.39,samdanatolye.com özel üretimi dekoratif kategorisinde sandal ağacı kokulu harika bir mum.,sandal ağacı,soya balmumu | pamuk fitil,4.0,225,63,dekoratif
+samdanatolye.com,Şamdan Atölye Aromaterapi Mumu 15,244.82,samdanatolye.com özel üretimi aromaterapi kategorisinde gül kokulu harika bir mum.,gül,parafin | pamuk fitil,4.5,252,41,aromaterapi
+yasemin-mumculuk.com,Yasemin Mumculuk Aromaterapi Mumu 1,148.90,El yapımı aromaterapi serisi lavanta kokusu. Rahatlatıcı ve doğal.,lavanta,soya balmumu | pamuk fitil,4.1,187,62,aromaterapi
+yasemin-mumculuk.com,Yasemin Mumculuk Aromaterapi Mumu 2,164.50,Gül esanslı aromaterapi mumu. Romantik ortamlar için ideal.,gül,soya balmumu | pamuk fitil,3.9,134,45,aromaterapi
+yasemin-mumculuk.com,Yasemin Mumculuk Dekoratif Mumu 1,178.00,Yasemin kokulu dekoratif mum. Masanıza zarafet katar.,yasemin,soya balmumu | pamuk fitil,4.0,98,33,dekoratif
+yasemin-mumculuk.com,Yasemin Mumculuk Dekoratif Mumu 2,158.75,Vanilya kokulu dekoratif el yapımı mum. Sıcak ve davetkar ambiyans.,vanilya,soya balmumu | pamuk fitil,3.8,212,71,dekoratif
+yasemin-mumculuk.com,Yasemin Mumculuk Hediyelik Mumu 1,195.00,Sandal ağacı ve amber karışımı. Özel günlere özel tasarım.,sandal ağacı,balmumu | pamuk fitil,4.2,76,28,hediyelik
+yasemin-mumculuk.com,Yasemin Mumculuk Hediyelik Mumu 2,210.00,Lavanta hediyelik mum seti. Şık kutusunda sunulur.,lavanta,soya balmumu | pamuk fitil,4.3,143,19,hediyelik
+yasemin-mumculuk.com,Yasemin Mumculuk Sezonluk Mumu 1,139.90,Okaliptüs sezonluk mum. Mevsimsel taze nefes.,okaliptüs,parafin | pamuk fitil,3.9,89,54,sezonluk
+yasemin-mumculuk.com,Yasemin Mumculuk Sezonluk Mumu 2,155.00,Tarçın ve baharat karışımlı sezonluk mum. Kış atmosferi.,tarçın,soya balmumu | pamuk fitil,4.1,167,37,sezonluk
+mumhane-concept.com,Mumhane Concept Aromaterapi Mumu 1,295.00,Premium sandal ağacı aromaterapi mumu. Konsept serisi.,sandal ağacı,balmumu | ahşap fitil,4.4,223,31,aromaterapi
+mumhane-concept.com,Mumhane Concept Aromaterapi Mumu 2,318.00,Vanilya ve misk karışımı premium aromaterapi mumu.,vanilya,balmumu | ahşap fitil,4.2,178,24,aromaterapi
+mumhane-concept.com,Mumhane Concept Dekoratif Mumu 1,340.00,Gül esanslı lüks dekoratif mum. Hediye kutusunda.,gül,balmumu | ahşap fitil,4.5,94,18,dekoratif
+mumhane-concept.com,Mumhane Concept Dekoratif Mumu 2,278.00,Okaliptüs ve nane karışımı dekoratif konsept mumu.,okaliptüs,soya balmumu | ahşap fitil,4.3,156,42,dekoratif
+mumhane-concept.com,Mumhane Concept Hediyelik Mumu 1,395.00,Lavanta lüks hediyelik mum. Özel tasarım ambalaj.,lavanta,balmumu | ahşap fitil,4.6,87,12,hediyelik
+mumhane-concept.com,Mumhane Concept Hediyelik Mumu 2,415.00,Tarçın ve portakal lüks hediyelik mum seti.,tarçın,balmumu | ahşap fitil,4.4,65,9,hediyelik
+mumhane-concept.com,Mumhane Concept Sezonluk Mumu 1,285.00,Yasemin sezonluk konsept mumu. Bahar koleksiyonu.,yasemin,soya balmumu | ahşap fitil,4.0,112,38,sezonluk
+mumhane-concept.com,Mumhane Concept Sezonluk Mumu 2,305.00,Vanilya ve tarçın sezonluk mum. Sıcak kış serisi.,vanilya,soya balmumu | ahşap fitil,4.2,134,27,sezonluk
+lavanta-artisan.com,Lavanta Artisan Aromaterapi Mumu 1,189.90,Saf lavanta yağıyla yapılmış aromaterapi mumu. Uyku kalitesini artırır.,lavanta,soya balmumu | pamuk fitil,4.5,298,53,aromaterapi
+lavanta-artisan.com,Lavanta Artisan Aromaterapi Mumu 2,209.00,Tarçın ve karanfil aromaterapi mumu. Isıtıcı koku profili.,tarçın,soya balmumu | pamuk fitil,4.3,167,41,aromaterapi
+lavanta-artisan.com,Lavanta Artisan Dekoratif Mumu 1,228.00,Sandal ağacı artisan dekoratif mum. El işçiliği yüksek.,sandal ağacı,soya balmumu | pamuk fitil,4.4,143,29,dekoratif
+lavanta-artisan.com,Lavanta Artisan Dekoratif Mumu 2,244.00,Gül ve bergamot dekoratif mum. Butik atölye ürünü.,gül,balmumu | pamuk fitil,4.6,89,17,dekoratif
+lavanta-artisan.com,Lavanta Artisan Hediyelik Mumu 1,279.00,Yasemin hediyelik artisan mum. Kraft kutusunda.,yasemin,soya balmumu | pamuk fitil,4.5,112,22,hediyelik
+lavanta-artisan.com,Lavanta Artisan Hediyelik Mumu 2,265.00,Okaliptüs ve nane hediyelik mum. Ferahlatıcı aromaterapi seti.,okaliptüs,soya balmumu | pamuk fitil,4.3,78,31,hediyelik
+lavanta-artisan.com,Lavanta Artisan Sezonluk Mumu 1,199.00,Lavanta sezonluk mum. İlkbahar koleksiyonu.,lavanta,soya balmumu | pamuk fitil,4.2,189,44,sezonluk
+lavanta-artisan.com,Lavanta Artisan Sezonluk Mumu 2,218.00,Vanilya ve sandal ağacı sezonluk mum. Güz koleksiyonu.,vanilya,soya balmumu | pamuk fitil,4.4,156,36,sezonluk

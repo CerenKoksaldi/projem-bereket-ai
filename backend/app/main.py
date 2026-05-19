@@ -9,7 +9,25 @@ from slowapi.errors import RateLimitExceeded
 from slowapi.util import get_remote_address
 
 from app.api.v1 import health
-from app.api.v1 import products, orders, returns, reviews, competitors, dashboard, demo, chat, analytics
+from app.api.v1 import (
+    analytics,
+    business_profile,
+    categories,
+    chat,
+    chat_v2,
+    competitors,
+    dashboard,
+    data_import,
+    demo,
+    finance,
+    forecast,
+    marketplaces,
+    orders,
+    products,
+    returns,
+    reviews,
+    stock,
+)
 from app.config import get_settings
 from app.db.init import init_models
 from app.observability.logging import configure_logging
@@ -43,6 +61,51 @@ async def _turkish_rate_limit_handler(request: Request, exc: RateLimitExceeded) 
         return JSONResponse(
             status_code=429,
             content={"detail": "Rakip stratejisi dakikada en fazla 10 kez sorgulanabilir."},
+        )
+    if request.url.path.endswith("/draft-reply"):
+        return JSONResponse(
+            status_code=429,
+            content={"detail": "Yorum cevap taslağı dakikada en fazla 10 kez üretilebilir."},
+        )
+    if request.url.path.endswith("/classify-all"):
+        return JSONResponse(
+            status_code=429,
+            content={"detail": "Sınıflandırma işlemi dakikada en fazla 2 kez çalıştırılabilir."},
+        )
+    if request.url.path.endswith("/campaign-suggestion"):
+        return JSONResponse(
+            status_code=429,
+            content={"detail": "Kampanya içeriği dakikada en fazla 10 kez üretilebilir."},
+        )
+    if request.url.path.endswith("/forecast/brief"):
+        return JSONResponse(
+            status_code=429,
+            content={"detail": "Öngörü özeti dakikada en fazla 10 kez üretilebilir."},
+        )
+    if request.url.path.endswith("/action-plan"):
+        return JSONResponse(
+            status_code=429,
+            content={"detail": "Aksiyon planı dakikada en fazla 10 kez üretilebilir."},
+        )
+    if request.url.path.endswith("/bundle-content"):
+        return JSONResponse(
+            status_code=429,
+            content={"detail": "Paket içeriği dakikada en fazla 10 kez üretilebilir."},
+        )
+    if request.url.path.endswith("/generate-listing"):
+        return JSONResponse(
+            status_code=429,
+            content={"detail": "Ürün listing üretimi dakikada en fazla 10 kez çalıştırılabilir."},
+        )
+    if request.url.path.endswith("/risk-analysis"):
+        return JSONResponse(
+            status_code=429,
+            content={"detail": "Risk analizi dakikada en fazla 10 kez çalıştırılabilir."},
+        )
+    if request.url.path.endswith("/optimize"):
+        return JSONResponse(
+            status_code=429,
+            content={"detail": "Pazaryeri optimizasyonu dakikada en fazla 10 kez sorgulanabilir."},
         )
     # Fall back to the default slowapi handler message for all other routes
     return JSONResponse(
@@ -94,7 +157,15 @@ def create_app() -> FastAPI:
     app.include_router(dashboard.router, prefix="/api/v1")
     app.include_router(demo.router, prefix="/api/v1")
     app.include_router(chat.router, prefix="/api/v1")
+    app.include_router(chat_v2.router, prefix="/api/v1")
     app.include_router(analytics.router, prefix="/api/v1")
+    app.include_router(stock.router, prefix="/api/v1")
+    app.include_router(finance.router, prefix="/api/v1")
+    app.include_router(forecast.router, prefix="/api/v1")
+    app.include_router(marketplaces.router, prefix="/api/v1")
+    app.include_router(business_profile.router, prefix="/api/v1")
+    app.include_router(categories.router, prefix="/api/v1")
+    app.include_router(data_import.router, prefix="/api/v1")
 
     return app
 

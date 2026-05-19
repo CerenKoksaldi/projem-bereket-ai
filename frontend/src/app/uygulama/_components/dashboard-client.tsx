@@ -4,10 +4,13 @@ import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { cn, formatTRY } from "@/lib/utils";
 import { api } from "@/lib/api/client";
+import { useActiveProfile } from "@/contexts/business-profile-context";
+import { usePageState } from "@/contexts/page-state-context";
 import { KpiCard } from "@/components/features/dashboard/kpi-card";
 import { BereketScoreGauge } from "@/components/features/dashboard/bereket-score-gauge";
 import { SalesTrendChart } from "@/components/features/dashboard/sales-trend-chart";
 import { AiSummaryCard } from "@/components/features/dashboard/ai-summary-card";
+import { BundleRecommendationsCard } from "@/components/features/dashboard/bundle-recommendations-card";
 
 // ─── Period selector ──────────────────────────────────────────────────────────
 
@@ -59,8 +62,9 @@ interface KpiRowProps {
 }
 
 function KpiRow({ period }: KpiRowProps) {
+  const { activeProfileId } = useActiveProfile();
   const { data, isLoading, isError, refetch } = useQuery({
-    queryKey: ["dashboard", "kpis", period],
+    queryKey: ["dashboard", "kpis", period, activeProfileId],
     queryFn: () => api.dashboard.kpis(period),
     staleTime: 30_000,
   });
@@ -113,6 +117,7 @@ function KpiRow({ period }: KpiRowProps) {
         subValue={returnRateHigh ? "Dikkat: yüksek iade oranı" : undefined}
         trend={data ? (returnRateHigh ? "down" : "neutral") : undefined}
         isLoading={isLoading}
+        tooltip="İptal edilen veya geri gönderilen siparişlerin toplam siparişe oranı."
       />
     </>
   );
@@ -125,8 +130,9 @@ interface GaugeRowProps {
 }
 
 function GaugeRow({ period }: GaugeRowProps) {
+  const { activeProfileId } = useActiveProfile();
   const { data, isLoading } = useQuery({
-    queryKey: ["dashboard", "kpis", period],
+    queryKey: ["dashboard", "kpis", period, activeProfileId],
     queryFn: () => api.dashboard.kpis(period),
     staleTime: 30_000,
     // The same query is already fired by KpiRow; this will hit the cache
@@ -155,7 +161,7 @@ function GaugeRow({ period }: GaugeRowProps) {
 // ─── Dashboard Client (root export) ──────────────────────────────────────────
 
 export function DashboardClient() {
-  const [period, setPeriod] = useState<Period>("30d");
+  const { dashboardPeriod: period, setDashboardPeriod: setPeriod } = usePageState();
 
   return (
     <div className="space-y-6">
@@ -181,6 +187,9 @@ export function DashboardClient() {
       <section aria-label="Bereket Skoru ve satış trendi">
         <GaugeRow period={period} />
       </section>
+
+      {/* Bundle Recommendations */}
+      <BundleRecommendationsCard />
 
       {/* AI Summary */}
       <section aria-label="BereketAI anlık analizi">

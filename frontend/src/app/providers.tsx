@@ -3,6 +3,8 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useState } from "react";
 import { Toaster } from "sonner";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import { BusinessProfileProvider } from "@/contexts/business-profile-context";
 
 export function Providers({ children }: { children: React.ReactNode }) {
   const [client] = useState(
@@ -19,7 +21,11 @@ export function Providers({ children }: { children: React.ReactNode }) {
 
   return (
     <QueryClientProvider client={client}>
-      {children}
+      <TooltipProvider delayDuration={400}>
+        <BusinessProfileProvider>
+          {children}
+        </BusinessProfileProvider>
+      </TooltipProvider>
       <Toaster richColors position="top-right" />
     </QueryClientProvider>
   );

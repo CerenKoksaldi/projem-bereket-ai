@@ -8,12 +8,13 @@ Do NOT call the LLM from this module. This module is text-only.
 
 from __future__ import annotations
 
+from app.ai.prompts._uslup_guard import USLUP_GUARD
 from app.schemas.competitor_match import CompetitorMatchResult
 
 TEMPLATE_ID = "rakip-strateji"
 TEMPLATE_VERSION = "2026-05-14"
 
-DEFAULT_MAX_TOKENS = 512
+DEFAULT_MAX_TOKENS = 600
 DEFAULT_TEMPERATURE = 0.3
 
 
@@ -29,6 +30,14 @@ def build_prompt(match_result: CompetitorMatchResult) -> str:
     Returns:
         A single string ready to use as the Groq user message.
     """
+    if not match_result.competitors:
+        return (
+            USLUP_GUARD + "\n\n"
+            "GÖREV: Bu ürün için aynı kategoride spesifik bir rakip verisi bulunmuyor. "
+            "Fiyat karşılaştırması uydurmadan, sadece bu ürün tipinin genel pazar dinamikleri "
+            "ve KOBİ için konumlandırma stratejisi hakkında 2 cümlelik kısa bir değerlendirme yap."
+        )
+
     p = match_result.our_product
     our_price_tl = p.price_cents / 100.0
     our_materials = ", ".join(p.materials) if p.materials else "Belirtilmemiş"
@@ -55,6 +64,7 @@ def build_prompt(match_result: CompetitorMatchResult) -> str:
     )
 
     return (
+        USLUP_GUARD + "\n\n"
         "Sen BereketAI'ın Rekabet Zekası Uzmanısın.\n"
         "Türkiye e-ticaret pazarında faaliyet gösteren bir KOBİ için rakip analizi yapıyorsun.\n"
         "\n"

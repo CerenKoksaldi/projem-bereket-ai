@@ -1,5 +1,6 @@
 "use client";
 
+import { InfoTooltip } from "@/components/ui/info-tooltip";
 import { cn } from "@/lib/utils";
 
 export interface KpiCardProps {
@@ -8,6 +9,7 @@ export interface KpiCardProps {
   subValue?: string;
   trend?: "up" | "down" | "neutral";
   isLoading?: boolean;
+  tooltip?: string;
 }
 
 function TrendBadge({ trend }: { trend: NonNullable<KpiCardProps["trend"]> }) {
@@ -61,6 +63,7 @@ export function KpiCard({
   subValue,
   trend,
   isLoading = false,
+  tooltip,
 }: KpiCardProps) {
   if (isLoading) {
     return <KpiCardSkeleton />;
@@ -73,7 +76,10 @@ export function KpiCard({
         "transition-shadow hover:shadow-sm",
       )}
     >
-      <span className="text-xs font-medium text-muted-foreground">{label}</span>
+      <span className="flex items-center gap-1 text-xs font-medium text-muted-foreground">
+        {label}
+        {tooltip && <InfoTooltip content={tooltip} ariaLabel={`${label} açıklaması`} />}
+      </span>
       <div className="flex items-center gap-2">
         <p className="text-2xl font-bold tracking-tight text-foreground">{value}</p>
         {trend && <TrendBadge trend={trend} />}

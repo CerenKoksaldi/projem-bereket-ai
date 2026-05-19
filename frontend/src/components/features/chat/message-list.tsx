@@ -3,14 +3,15 @@
 import { useEffect, useRef } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { MessageSquareText } from "lucide-react";
-import { api, type ChatMessage } from "@/lib/api/client";
+import { api } from "@/lib/api/client";
+import type { ChatUiMessage } from "@/hooks/use-streaming-chat";
 import { cn } from "@/lib/utils";
 import { MessageBubble } from "./message";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
 interface MessageListProps {
-  messages: ChatMessage[];
+  messages: ChatUiMessage[];
   isStreaming: boolean;
   isDisabled: boolean;
   onQuickQuestion: (text: string) => void;
@@ -144,6 +145,7 @@ export function MessageList({
                 role={msg.role}
                 content={msg.content}
                 isStreaming={isStreamingThisMessage}
+                toolCalls={msg.toolCalls}
               />
             );
           })}

@@ -1,93 +1,97 @@
 import Link from "next/link";
-import { ArrowRight, BarChart3, MessageSquareText, Radar } from "lucide-react";
+import Image from "next/image";
+import {
+  ArrowRight,
+  BarChart3,
+  MessageSquareText,
+  Radar,
+  Store,
+  TrendingUp,
+  Package,
+} from "lucide-react";
 
 const features = [
   {
     icon: BarChart3,
     title: "Ana Panel",
     desc: "Satış, sipariş ve Bereket Skoru — tek bakışta işletmenin nabzı.",
+    href: "/uygulama",
   },
   {
     icon: MessageSquareText,
     title: "Strateji Odası",
-    desc: "İşletme verinizi bilen Sanal CEO ile gerçek zamanlı sohbet.",
+    desc: "İşletme verinizi bilen sanal asistan ile gerçek zamanlı sohbet.",
+    href: "/uygulama/strateji",
   },
   {
     icon: Radar,
     title: "Rakip Radarı",
     desc: "Rakip fiyatları izle, pozisyonunu AI ile değerlendir.",
+    href: "/uygulama/rakip-radari",
+  },
+  {
+    icon: Store,
+    title: "Pazaryeri Optimizasyonu",
+    desc: "Trendyol, Hepsiburada ve diğer platformlardaki listeleri AI ile optimize et.",
+    href: "/uygulama/pazaryeri",
+  },
+  {
+    icon: TrendingUp,
+    title: "Öngörü Merkezi",
+    desc: "Satış tahminleri ve emniyet stoku önerileriyle geleceği planla.",
+    href: "/uygulama/ongoru",
+  },
+  {
+    icon: Package,
+    title: "Stok Asistanı",
+    desc: "Kritik stok seviyelerini izle, kampanya dönemlerine hazırlan.",
+    href: "/uygulama/stok",
   },
 ];
 
 export default function LandingPage() {
   return (
-    <main className="min-h-screen bg-gradient-to-b from-background to-muted">
-      <header className="container flex items-center justify-between py-6">
-        <div className="flex items-center gap-2">
-          <div className="h-8 w-8 rounded-lg bg-primary" aria-hidden />
-          <span className="text-lg font-semibold tracking-tight">BereketAI</span>
-        </div>
-        <nav className="flex items-center gap-3 text-sm">
-          <Link
-            href="/uygulama"
-            className="inline-flex items-center gap-1 rounded-md bg-primary px-4 py-2 font-medium text-primary-foreground transition hover:opacity-90"
-          >
-            Demo'yu aç <ArrowRight className="h-4 w-4" />
-          </Link>
-        </nav>
-      </header>
-
-      <section className="container py-20 text-center">
-        <p className="mb-3 text-sm font-medium text-primary">v2 — Portfolio Rebuild</p>
-        <h1 className="mx-auto max-w-3xl text-4xl font-semibold tracking-tight md:text-6xl">
-          Türk KOBİ'leri için <span className="text-primary">Sanal E-Ticaret CEO'su</span>
-        </h1>
-        <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground">
-          BereketAI; satış, stok, müşteri yorumu ve rakip hareketlerini analiz eder.
-          Groq Llama destekli sanal CEO size her gün ne yapmanız gerektiğini söyler.
+    <main className="flex min-h-screen flex-col items-center justify-center bg-zinc-50 px-4 py-8 dark:bg-zinc-950">
+      {/* Hero */}
+      <section className="flex flex-col items-center text-center">
+        <Image
+          src="/logo.png"
+          alt="Bereket AI"
+          width={280}
+          height={90}
+          priority
+          className="mx-auto mb-3 object-contain"
+        />
+        <p className="mb-6 text-xl font-medium text-muted-foreground">
+          KOBİ&apos;ler İçin{" "}
+          <span className="text-primary">Akıllı Ticaret Asistanı</span>
         </p>
-        <div className="mt-10 flex items-center justify-center gap-3">
-          <Link
-            href="/uygulama"
-            className="inline-flex items-center gap-2 rounded-md bg-primary px-6 py-3 font-medium text-primary-foreground transition hover:opacity-90"
-          >
-            Demo'yu aç <ArrowRight className="h-4 w-4" />
-          </Link>
-          <a
-            href="#ozellikler"
-            className="rounded-md border border-border px-6 py-3 font-medium transition hover:bg-muted"
-          >
-            Özellikleri gör
-          </a>
-        </div>
+        <Link
+          href="/uygulama"
+          className="group mb-10 inline-flex items-center gap-2 rounded-md bg-primary px-8 py-4 text-lg font-semibold text-primary-foreground transition hover:opacity-90"
+        >
+          İleri
+          <ArrowRight className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-1" aria-hidden />
+        </Link>
       </section>
 
-      <section id="ozellikler" className="container grid gap-6 pb-24 md:grid-cols-3">
-        {features.map(({ icon: Icon, title, desc }) => (
-          <article
+      {/* Feature cards grid */}
+      <section className="grid w-full max-w-5xl gap-6 md:grid-cols-3">
+        {features.map(({ icon: Icon, title, desc, href }) => (
+          <Link
             key={title}
-            className="rounded-xl border border-border bg-card p-6 shadow-sm transition hover:shadow-md"
+            href={href}
+            className="group rounded-xl border border-border bg-white p-8 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-md dark:bg-zinc-900"
           >
-            <Icon className="mb-4 h-8 w-8 text-primary" aria-hidden />
+            <Icon
+              className="mb-4 h-8 w-8 text-primary transition-transform duration-200 group-hover:scale-110"
+              aria-hidden
+            />
             <h2 className="mb-2 text-xl font-semibold">{title}</h2>
-            <p className="text-sm text-muted-foreground">{desc}</p>
-          </article>
+            <p className="text-base text-muted-foreground">{desc}</p>
+          </Link>
         ))}
       </section>
-
-      <footer className="border-t border-border py-6">
-        <div className="container text-center text-sm text-muted-foreground">
-          Demo amaçlı portfolio uygulaması. Veri tohumlanmıştır. ·{" "}
-          <a
-            className="underline hover:text-foreground"
-            href="https://github.com"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Kaynak kod
-          </a>
-        </div>
-      </footer>
     </main>
   );
 }

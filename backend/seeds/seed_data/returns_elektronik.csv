@@ -1,0 +1,16 @@
+return_id,order_id,product_id,customer_id,return_date,reason_code,reason_detail,quantity_returned,refund_amount_tl,refund_method,refund_status,customer_sentiment,resolved_at
+ELK-RET-0001,ELK-ORD-20240610-0005,ELK-003,USR-0058,2024-06-17,fikir_değişikliği,İptal edilen sipariş için iade talebi.,1,229.90,iade_ödeme,tamamlandı,anlayışlı,2024-06-20
+ELK-RET-0002,ELK-ORD-20240727-0022,ELK-018,USR-0145,2024-08-03,beklentiyi_karşılamadı,Laptop modelimle tam uyumlu değilmiş. Önce kontrol etmeliydim.,1,529.90,mağaza_kredisi,tamamlandı,anlayışlı,2024-08-07
+ELK-RET-0003,ELK-ORD-20240811-0027,ELK-006,USR-0036,2024-08-25,hasarlı_kargo,Kargo sırasında klavye zarar görmüş. Bazı tuşlar çalışmıyor.,1,1899.90,iade_ödeme,tamamlandı,sinirli,2024-08-30
+ELK-RET-0004,ELK-ORD-20240913-0038,ELK-025,USR-0045,2024-09-20,fikir_değişikliği,İptal edilen siparişin iadesi.,1,979.90,iade_ödeme,tamamlandı,anlayışlı,2024-09-24
+ELK-RET-0005,ELK-ORD-20241028-0053,ELK-008,USR-0118,2024-11-04,beklentiyi_karşılamadı,Mikrofon kalitesi beklediğim kadar iyi değil. Oyun arkadaşlarım sesinizi duyamıyor dedi.,1,649.90,mağaza_kredisi,tamamlandı,nötr,2024-11-09
+ELK-RET-0006,ELK-ORD-20240805-0025,ELK-014,USR-0188,2024-08-17,yanlış_ürün,Sipariş ettiğim renkten farklı renk geldi. Kargo etiketinde ürün kodu farklı.,1,899.90,iade_ödeme,tamamlandı,anlayışlı,2024-08-22
+ELK-RET-0007,ELK-ORD-20250118-0080,ELK-022,USR-0030,2025-01-29,hasarlı_kargo,SSD kargoda zarar görmüş. Ambalaj ezilmiş ve ürün çalışmıyor.,1,849.90,iade_ödeme,tamamlandı,sinirli,2025-02-03
+ELK-RET-0008,ELK-ORD-20241025-0052,ELK-006,USR-0102,2024-11-03,beklentiyi_karşılamadı,Mavi switch bekliyordum ama kırmızı geldi. Ürün sayfasında karışıklık vardı.,1,1899.90,mağaza_kredisi,tamamlandı,nötr,2024-11-08
+ELK-RET-0009,ELK-ORD-20241004-0045,ELK-020,USR-0163,2024-10-11,beklentiyi_karşılamadı,Kablosuz bağlantı kararsız. Sürekli kopuyor. Kablolu mouse almak daha mantıklıydı.,1,449.90,iade_ödeme,tamamlandı,nötr,2024-10-16
+ELK-RET-0010,ELK-ORD-20241103-0055,ELK-002,USR-0150,2024-11-12,hasarlı_kargo,NVMe SSD kutusunun içinde hasar var. Kargo çok özensiz paketlenmiş.,1,1299.90,iade_ödeme,beklemede,sinirli,
+ELK-RET-0011,ELK-ORD-20240628-0012,ELK-017,USR-0162,2024-07-05,fikir_değişikliği,Anladım ki zaten yeterince USB portum varmış. İhtiyacım yok.,1,149.90,mağaza_kredisi,tamamlandı,anlayışlı,2024-07-09
+ELK-RET-0012,ELK-ORD-20241007-0046,ELK-022,USR-0179,2024-10-18,beklentiyi_karşılamadı,SATA hızı beklediğimden düşük. NVMe almalıydım.,1,849.90,iade_ödeme,tamamlandı,anlayışlı,2024-10-23
+ELK-RET-0013,ELK-ORD-20250205-0086,ELK-004,USR-0126,2025-02-14,yanlış_ürün,Sipariş DDR4 olarak görünüyordu sitede ama DDR5 geldi. Anakartımla uyumsuz.,1,1899.90,iade_ödeme,tamamlandı,sinirli,2025-02-18
+ELK-RET-0014,ELK-ORD-20241106-0056,ELK-019,USR-0165,2024-11-15,fikir_değişikliği,Daha büyük kapasiteli SSD almaya karar verdim. Ürünü açmadım bile.,1,499.90,mağaza_kredisi,tamamlandı,anlayışlı,2024-11-19
+ELK-RET-0015,ELK-ORD-20250304-0095,ELK-006,USR-0102,2025-03-11,hasarlı_kargo,Klavye kargoda ezilmiş. Space tuşu çalışmıyor. Çok üzüldüm.,1,1899.90,iade_ödeme,beklemede,sinirli,

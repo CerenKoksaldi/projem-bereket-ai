@@ -33,7 +33,7 @@ async def test_dashboard_counts_values(client):
     assert data["order_items"] == 1067
     assert data["returns"] == 25
     assert data["reviews"] == 168
-    assert data["competitors"] == 45
+    assert data["competitors"] == 69
     # unique order_ids: between 500 and 700 inclusive
     assert 500 <= data["orders"] <= 700
 

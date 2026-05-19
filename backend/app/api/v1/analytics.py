@@ -9,6 +9,7 @@ from app.db.models.product import Product
 from app.db.models.review import Review
 from app.db.session import get_db
 from app.schemas.analytics import AnalyticsData, CategorySale, DailySale, RatingPoint, TopProduct
+from app.services.active_profile import CurrentProfileId
 
 router = APIRouter(prefix="/analytics", tags=["analytics"])
 
@@ -18,6 +19,7 @@ _TOP_PRODUCTS_LIMIT = 5
 
 @router.get("", response_model=AnalyticsData)
 async def get_analytics(
+    profile_id: CurrentProfileId,
     db: AsyncSession = Depends(get_db),
 ) -> AnalyticsData:
     """Aggregate data used by the Strateji Odası visual-analysis panel.
@@ -36,7 +38,7 @@ async def get_analytics(
                 func.sum(Order.total_cents).label("total_cents"),
                 func.count(Order.id).label("order_count"),
             )
-            .where(Order.order_date >= cutoff)
+            .where(Order.order_date >= cutoff, Order.business_profile_id == profile_id)
             .group_by(text("date"))
             .order_by(text("date"))
         )
@@ -61,6 +63,7 @@ async def get_analytics(
             )
             .join(Product, OrderItem.product_id == Product.id)
             .join(Order, OrderItem.order_id == Order.id)
+            .where(Order.business_profile_id == profile_id)
             .group_by(Product.category)
             .order_by(func.sum(OrderItem.subtotal_cents).desc())
         )
@@ -83,6 +86,8 @@ async def get_analytics(
                 func.sum(OrderItem.quantity).label("total_quantity"),
                 func.sum(OrderItem.subtotal_cents).label("total_cents"),
             )
+            .join(Order, OrderItem.order_id == Order.id)
+            .where(Order.business_profile_id == profile_id)
             .group_by(OrderItem.product_name_snapshot)
             .order_by(func.sum(OrderItem.quantity).desc())
             .limit(_TOP_PRODUCTS_LIMIT)
@@ -105,6 +110,7 @@ async def get_analytics(
                 Review.rating,
                 func.count(Review.id).label("count"),
             )
+            .where(Review.business_profile_id == profile_id)
             .group_by(Review.rating)
             .order_by(Review.rating)
         )

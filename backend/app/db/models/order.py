@@ -19,6 +19,11 @@ class Order(Base):
     __tablename__ = "orders"
 
     id: Mapped[int] = mapped_column(BigIntPK, primary_key=True, autoincrement=True)
+    business_profile_id: Mapped[int] = mapped_column(
+        sa.BigInteger,
+        sa.ForeignKey("business_profiles.id"),
+        nullable=False,
+    )
     # external_id: unique index declared in __table_args__
     external_id: Mapped[str] = mapped_column(sa.String(32), nullable=False, unique=True)
     # customer_id, order_date, status: indexes in __table_args__
@@ -53,6 +58,7 @@ class Order(Base):
         sa.Index("ix_orders_customer_id", "customer_id"),
         sa.Index("ix_orders_order_date", "order_date"),
         sa.Index("ix_orders_status", "status"),
+        sa.Index("ix_orders_business_profile_id", "business_profile_id"),
     )
 
 

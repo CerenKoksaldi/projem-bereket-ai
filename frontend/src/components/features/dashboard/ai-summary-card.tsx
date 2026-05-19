@@ -1,10 +1,16 @@
 "use client";
 
+import { Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { useDashboardSummary } from "@/hooks/use-dashboard-summary";
+import { useDashboardInsight } from "@/hooks/use-dashboard-insight";
+import { AIOutputWrapper } from "@/components/ui/ai-output-wrapper";
 
 export interface AiSummaryCardProps {
-  period: string;
+  /**
+   * Period selector value (kept on the props for backward compatibility with
+   * existing callers — the Insight Engine itself does not branch on period).
+   */
+  period?: string;
 }
 
 function SummarySkeleton() {
@@ -17,19 +23,20 @@ function SummarySkeleton() {
   );
 }
 
-export function AiSummaryCard({ period }: AiSummaryCardProps) {
-  const { text, isStreaming, retry } = useDashboardSummary(period);
+export function AiSummaryCard(_props: AiSummaryCardProps) {
+  const { text, isStreaming, retry } = useDashboardInsight();
 
   const isEmpty = !text && !isStreaming;
 
   return (
     <article
       className="rounded-xl border border-border bg-card p-5"
-      aria-label="BereketAI anlık analizi"
+      aria-label="BereketAI stratejik çıkarımı"
     >
       <div className="mb-3 flex items-center justify-between gap-2">
-        <h2 className="text-sm font-semibold text-foreground">
-          BereketAI Anlık Analiz
+        <h2 className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
+          <Sparkles className="h-4 w-4 text-primary" aria-hidden />
+          BereketAI Stratejik Çıkarımı
         </h2>
         {!isStreaming && (
           <button
@@ -46,27 +53,25 @@ export function AiSummaryCard({ period }: AiSummaryCardProps) {
         )}
       </div>
 
-      {/* Empty / initial state — no text and actively streaming = show skeleton */}
       {isEmpty && <SummarySkeleton />}
-
-      {/* Show skeleton while streaming but nothing received yet */}
       {isStreaming && !text && <SummarySkeleton />}
 
-      {/* Accumulated text — visible during AND after streaming */}
       {text && (
-        <p
-          className="whitespace-pre-wrap text-sm leading-relaxed text-foreground"
-          aria-live="polite"
-          aria-atomic="false"
-        >
-          {text}
-          {isStreaming && (
-            <span
-              className="ml-0.5 inline-block h-[1em] w-[2px] animate-pulse bg-foreground align-middle"
-              aria-hidden="true"
-            />
-          )}
-        </p>
+        <AIOutputWrapper>
+          <p
+            className="whitespace-pre-wrap text-sm leading-relaxed text-foreground"
+            aria-live="polite"
+            aria-atomic="false"
+          >
+            {text}
+            {isStreaming && (
+              <span
+                className="ml-0.5 inline-block h-[1em] w-[2px] animate-pulse bg-foreground align-middle"
+                aria-hidden="true"
+              />
+            )}
+          </p>
+        </AIOutputWrapper>
       )}
     </article>
   );

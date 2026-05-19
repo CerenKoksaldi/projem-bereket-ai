@@ -3,6 +3,7 @@
 import { RadialBarChart, RadialBar, ResponsiveContainer } from "recharts";
 import { cn } from "@/lib/utils";
 import type { BereketSkoru } from "@/lib/api/client";
+import { InfoTooltip } from "@/components/ui/info-tooltip";
 
 export interface BereketScoreGaugeProps {
   score: number;
@@ -124,7 +125,13 @@ export function BereketScoreGauge({
         </div>
       </div>
 
-      <p className="text-sm font-semibold text-foreground">Bereket Skoru</p>
+      <p className="inline-flex items-center gap-1 text-sm font-semibold text-foreground">
+        Bereket Skoru
+        <InfoTooltip
+          ariaLabel="Bereket Skoru açıklaması"
+          content="Bereket Skoru; Finansal Sağlık, Operasyonel Akıcılık, Büyüme İvmesi ve Müşteri Memnuniyeti alt metriklerinin sektörel hedeflere göre ağırlıklı ortalamasıdır."
+        />
+      </p>
 
       <div className="w-full space-y-2">
         <SubScoreRow label="Finansal" value={sub.finans} />

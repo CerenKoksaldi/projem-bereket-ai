@@ -3,10 +3,10 @@ from typing import Literal
 
 import structlog
 from fastapi import APIRouter
-from groq import AsyncGroq
 from pydantic import BaseModel
 from sqlalchemy import text
 
+from app.ai.client import get_groq_client
 from app.config import get_settings
 from app.db.session import DbSession
 
@@ -14,7 +14,7 @@ router = APIRouter(tags=["health"])
 log = structlog.get_logger()
 
 _groq_cache: dict[str, tuple[float, Literal["ok", "error"]]] = {}
-_GROQ_CHECK_TTL_SECONDS = 60.0
+_GROQ_CHECK_TTL_SECONDS = 3600.0
 
 
 class HealthResponse(BaseModel):
@@ -42,11 +42,11 @@ async def _check_groq() -> Literal["ok", "error", "skipped"]:
         return cached[1]
 
     try:
-        client = AsyncGroq(api_key=settings.groq_api_key)
+        client = get_groq_client()
         await client.chat.completions.create(
             model=settings.groq_model,
-            max_tokens=1,
             messages=[{"role": "user", "content": "ok"}],
+            max_tokens=1,
         )
         _groq_cache["status"] = (time.monotonic(), "ok")
         return "ok"
@@ -58,7 +58,7 @@ async def _check_groq() -> Literal["ok", "error", "skipped"]:
 
 @router.get("/healthz", response_model=HealthResponse)
 async def healthz(db: DbSession) -> HealthResponse:
-    """Liveness + dependency check. Caches Groq verification for 60s."""
+    """Liveness + dependency check. Caches Groq verification for 1 hour."""
     db_status = await _check_db(db)
     groq_status = await _check_groq()
     overall: Literal["ok", "degraded"] = (

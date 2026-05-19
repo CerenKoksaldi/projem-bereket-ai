@@ -19,6 +19,11 @@ class ReturnItem(Base):
     __tablename__ = "returns"
 
     id: Mapped[int] = mapped_column(BigIntPK, primary_key=True, autoincrement=True)
+    business_profile_id: Mapped[int] = mapped_column(
+        sa.BigInteger,
+        sa.ForeignKey("business_profiles.id"),
+        nullable=False,
+    )
     # external_id: unique index in __table_args__
     external_id: Mapped[str] = mapped_column(sa.String(32), nullable=False, unique=True)
     # order_id, product_id, customer_id, return_date, reason_code,
@@ -53,6 +58,7 @@ class ReturnItem(Base):
         sa.Index("ix_returns_reason_code", "reason_code"),
         sa.Index("ix_returns_refund_status", "refund_status"),
         sa.Index("ix_returns_customer_sentiment", "customer_sentiment"),
+        sa.Index("ix_returns_business_profile_id", "business_profile_id"),
     )
 
     @property

@@ -13,6 +13,10 @@ Design notes
 * ``nakit_omru_gun`` always uses the last-30-day revenue regardless of the
   selected period — it represents a current cash runway snapshot, not a
   period-relative figure. Assumed daily overhead: 1 000 TL.
+* ``profit_margin`` is the weighted average of (price - cost) / price across all
+  active products for the profile. A 25 % margin yields a full margin_score of 100.
+* ``ortalama_rating`` is the average rating_avg of products that have reviews.
+  Defaults to 3.0 (neutral) when no ratings exist.
 * All SQL uses the SQLAlchemy async ORM; no raw text queries.
 * Money stays in integer cents until the Pydantic boundary (``avg_basket_cents``
   is rounded to int from the float division result).
@@ -75,6 +79,9 @@ def _compute_bereket(
     iade_orani: float,
     ortalama_sepet_tl: float,
     toplam_satis_adedi: int,
+    profit_margin: float,
+    ortalama_rating: float,
+    profile_id: int = 1,
 ) -> BereketSkoru:
     """Compute Bereket sub-scores and the weighted genel score.
 
@@ -84,15 +91,32 @@ def _compute_bereket(
         musteri     20 %
         buyume      15 %
 
-    Ported verbatim from BereketAI v1 ``ana_panel.py``.
+    Sub-score formulas
+    ------------------
+    finans:    70 % nakit_omru_gun contribution + 30 % profit margin.
+               25 % margin → full margin_score of 100.
+    operasyon: Hard floor removed; each critical-stock product penalises 10 pts.
+    buyume:    Sector-specific basket and order targets (profile_id == 2 → Elektronik).
+    musteri:   60 % product rating average + 40 % return-rate penalty.
     """
-    finans_skor = min(100.0, nakit_omru_gun * 1.5)
-    operasyon_skor = max(20.0, 100.0 - (kritik_stok_sayisi * 7))
-    musteri_skor = max(10.0, 100.0 - (iade_orani * 8))
+    # ADIM 1 — Finans: nakit ömrü + kâr marjı bileşimi
+    margin_score = min(100.0, max(0.0, profit_margin * 400))  # %25 → 100
+    finans_skor = min(100.0, (nakit_omru_gun * 0.7) + (margin_score * 0.3))
+
+    # ADIM 2 — Operasyon: taban kaldırıldı, ceza ağırlaştırıldı
+    operasyon_skor = max(0.0, 100.0 - (kritik_stok_sayisi * 10))
+
+    # ADIM 3 — Büyüme: sektöre özgü hedefler (Elektronik profili için yüksek)
+    basket_target = 1_500.0 if profile_id == 2 else 150.0
+    order_target = 60 if profile_id == 2 else 20
     buyume_skor = min(
         100.0,
-        (ortalama_sepet_tl / 150) * 50 + (toplam_satis_adedi / 20) * 50,
+        (ortalama_sepet_tl / basket_target) * 50 + (toplam_satis_adedi / order_target) * 50,
     )
+
+    # ADIM 4 — Müşteri: ürün puanı + iade oranı
+    rating_score = (ortalama_rating / 5.0) * 100
+    musteri_skor = max(0.0, (rating_score * 0.6) + ((100.0 - iade_orani * 8) * 0.4))
 
     genel_skor = (
         finans_skor * 0.35
@@ -115,12 +139,13 @@ def _compute_bereket(
 # ---------------------------------------------------------------------------
 
 
-async def build_kpis(db: AsyncSession, period: str) -> DashboardKPIs:
+async def build_kpis(db: AsyncSession, period: str, profile_id: int = 1) -> DashboardKPIs:
     """Aggregate KPIs for the Ana Panel and return a ``DashboardKPIs`` model.
 
     Args:
-        db:     AsyncSession from dependency injection.
-        period: One of ``"7d"``, ``"30d"``, or ``"all"``.
+        db:         AsyncSession from dependency injection.
+        period:     One of ``"7d"``, ``"30d"``, or ``"all"``.
+        profile_id: Active business profile — filters all queries.
 
     Returns:
         A fully-populated ``DashboardKPIs`` instance.
@@ -130,7 +155,11 @@ async def build_kpis(db: AsyncSession, period: str) -> DashboardKPIs:
     # ------------------------------------------------------------------
     # 1. Period-filtered order aggregates
     # ------------------------------------------------------------------
-    order_query = select(func.count(), func.sum(Order.total_cents)).select_from(Order)
+    order_query = (
+        select(func.count(), func.sum(Order.total_cents))
+        .select_from(Order)
+        .where(Order.business_profile_id == profile_id)
+    )
     if cutoff is not None:
         order_query = order_query.where(Order.order_date >= cutoff)
 
@@ -147,12 +176,12 @@ async def build_kpis(db: AsyncSession, period: str) -> DashboardKPIs:
     # 2. Global iade_orani (no period filter — matches v1 behaviour)
     # ------------------------------------------------------------------
     all_orders_result = await db.execute(
-        select(func.count()).select_from(Order)
+        select(func.count()).select_from(Order).where(Order.business_profile_id == profile_id)
     )
     all_orders_count: int = all_orders_result.scalar_one()
 
     all_returns_result = await db.execute(
-        select(func.count()).select_from(ReturnItem)
+        select(func.count()).select_from(ReturnItem).where(ReturnItem.business_profile_id == profile_id)
     )
     all_returns_count: int = all_returns_result.scalar_one()
 
@@ -166,7 +195,7 @@ async def build_kpis(db: AsyncSession, period: str) -> DashboardKPIs:
     critical_stock_result = await db.execute(
         select(func.count())
         .select_from(Product)
-        .where(Product.stock_quantity < _CRITICAL_STOCK_THRESHOLD)
+        .where(Product.business_profile_id == profile_id, Product.stock_quantity < _CRITICAL_STOCK_THRESHOLD)
     )
     critical_stock_count: int = critical_stock_result.scalar_one()
 
@@ -177,7 +206,7 @@ async def build_kpis(db: AsyncSession, period: str) -> DashboardKPIs:
     last_30d_result = await db.execute(
         select(func.sum(Order.total_cents))
         .select_from(Order)
-        .where(Order.order_date >= last_30d_cutoff)
+        .where(Order.business_profile_id == profile_id, Order.order_date >= last_30d_cutoff)
     )
     last_30d_revenue_cents: int = int(last_30d_result.scalar_one() or 0)
     last_30d_revenue_tl: float = last_30d_revenue_cents / 100.0
@@ -187,7 +216,38 @@ async def build_kpis(db: AsyncSession, period: str) -> DashboardKPIs:
     )
 
     # ------------------------------------------------------------------
-    # 5. Bereket Skoru
+    # 5. Profit margin — weighted avg (price - cost) / price per active product
+    # ------------------------------------------------------------------
+    margin_result = await db.execute(
+        select(
+            func.avg(
+                (Product.price_cents - Product.cost_cents) * 1.0 / Product.price_cents
+            )
+        )
+        .select_from(Product)
+        .where(
+            Product.business_profile_id == profile_id,
+            Product.is_active == True,  # noqa: E712
+            Product.price_cents > 0,
+        )
+    )
+    profit_margin: float = float(margin_result.scalar_one() or 0.0)
+
+    # ------------------------------------------------------------------
+    # 6. Average product rating (for musteri skoru)
+    # ------------------------------------------------------------------
+    rating_result = await db.execute(
+        select(func.avg(Product.rating_avg))
+        .select_from(Product)
+        .where(
+            Product.business_profile_id == profile_id,
+            Product.rating_avg.isnot(None),
+        )
+    )
+    ortalama_rating: float = float(rating_result.scalar_one() or 3.0)
+
+    # ------------------------------------------------------------------
+    # 7. Bereket Skoru
     # ------------------------------------------------------------------
     ortalama_sepet_tl: float = avg_basket_cents / 100.0
     bereket = _compute_bereket(
@@ -196,16 +256,22 @@ async def build_kpis(db: AsyncSession, period: str) -> DashboardKPIs:
         iade_orani=iade_orani,
         ortalama_sepet_tl=ortalama_sepet_tl,
         toplam_satis_adedi=order_count,
+        profit_margin=profit_margin,
+        ortalama_rating=ortalama_rating,
+        profile_id=profile_id,
     )
 
     log.info(
         "ana_panel.kpis_built",
         period=period,
+        profile_id=profile_id,
         order_count=order_count,
         total_revenue_cents=total_revenue_cents,
         iade_orani=round(iade_orani, 2),
         critical_stock_count=critical_stock_count,
         nakit_omru_gun=nakit_omru_gun,
+        profit_margin=round(profit_margin, 4),
+        ortalama_rating=round(ortalama_rating, 2),
         genel_skor=bereket.genel,
     )
 

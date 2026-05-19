@@ -14,6 +14,11 @@ class CompetitorProduct(Base):
     __tablename__ = "competitor_products"
 
     id: Mapped[int] = mapped_column(BigIntPK, primary_key=True, autoincrement=True)
+    business_profile_id: Mapped[int] = mapped_column(
+        sa.BigInteger,
+        sa.ForeignKey("business_profiles.id"),
+        nullable=False,
+    )
     # source_site, category, scent: indexes declared in __table_args__ only
     source_site: Mapped[str] = mapped_column(sa.String(64), nullable=False)
     product_name: Mapped[str] = mapped_column(sa.String(255), nullable=False)
@@ -35,4 +40,5 @@ class CompetitorProduct(Base):
         sa.Index("ix_competitor_products_source_site", "source_site"),
         sa.Index("ix_competitor_products_category", "category"),
         sa.Index("ix_competitor_products_scent", "scent"),
+        sa.Index("ix_competitor_products_business_profile_id", "business_profile_id"),
     )

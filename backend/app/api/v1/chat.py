@@ -26,17 +26,18 @@ from slowapi import Limiter
 from slowapi.util import get_remote_address
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.ai.client import get_groq_client
+from app.ai.client import stream_gemini
 from app.ai.prompts.strateji_sohbet import (
     DEFAULT_MAX_TOKENS,
     DEFAULT_TEMPERATURE,
     QUICK_QUESTIONS,
     build_system_prompt,
 )
-from app.config import get_settings
 from app.db.session import get_db
+from app.services.active_profile import CurrentProfileId
 from app.services.business_context import build_business_context
 from app.services.groq_budget import BudgetExceededError, ensure_budget, record_usage
+from app.services.sse_errors import SSEErrorCode
 
 log = structlog.get_logger()
 
@@ -89,34 +90,20 @@ async def _stream_groq(
     - ``{"done": true, "usage": {...}}`` on stream completion
     - ``{"error": "..."}`` if Groq raises mid-stream (stream already started)
     """
-    settings = get_settings()
-    client = get_groq_client()
-
     prompt_tokens = 0
     completion_tokens = 0
 
     try:
-        stream = await client.chat.completions.create(
-            model=settings.groq_model,
-            messages=messages,  # type: ignore[arg-type]  # list[dict] matches the SDK's TypedDict
-            max_tokens=DEFAULT_MAX_TOKENS,
+        async for delta, usage in stream_gemini(
+            messages,
+            max_output_tokens=DEFAULT_MAX_TOKENS,
             temperature=DEFAULT_TEMPERATURE,
-            stream=True,
-        )
-
-        async for chunk in stream:
-            # Extract delta content — may be None on the final chunk
-            delta_content: str | None = None
-            if chunk.choices:
-                delta_content = chunk.choices[0].delta.content  # type: ignore[union-attr]
-
-            if delta_content is not None:
-                yield _sse({"delta": delta_content})
-
-            # Groq sends usage on the final chunk via chunk.x_groq.usage
-            if chunk.x_groq is not None and chunk.x_groq.usage is not None:
-                prompt_tokens = chunk.x_groq.usage.prompt_tokens or 0
-                completion_tokens = chunk.x_groq.usage.completion_tokens or 0
+        ):
+            if delta is not None:
+                yield _sse({"delta": delta})
+            if usage is not None:
+                prompt_tokens = usage["prompt_tokens"]
+                completion_tokens = usage["completion_tokens"]
 
         latency_ms = int((time.monotonic() - request_start) * 1000)
         log.info(
@@ -150,7 +137,8 @@ async def _stream_groq(
             outcome="upstream_error",
             error=str(exc),
         )
-        yield _sse({"error": "Yanıt yarıda kesildi. Tekrar deneyin."})
+        yield _sse({"error": "Yanıt yarıda kesildi. Tekrar deneyin.", "code": SSEErrorCode.UPSTREAM_ERROR})
+        yield _sse({"done": True})
 
 
 # ---------------------------------------------------------------------------
@@ -170,8 +158,9 @@ async def get_quick_questions() -> QuickQuestionsResponse:
 @router.post("")
 @limiter.limit("30/minute")
 async def post_chat(
-    request: Request,  # required by slowapi for key extraction
+    request: Request,  # noqa: ARG001 — required by slowapi for key extraction
     payload: ChatRequest,
+    profile_id: CurrentProfileId,
     db: AsyncSession = Depends(get_db),
 ) -> StreamingResponse:
     """Stream a Groq assistant response via Server-Sent Events.
@@ -209,7 +198,7 @@ async def post_chat(
         )
 
     # Build business context (from in-process cache or DB)
-    context = await build_business_context(db)
+    context = await build_business_context(db, profile_id)
     system_content = build_system_prompt(context.text)
 
     # Assemble the full message list: system + conversation history

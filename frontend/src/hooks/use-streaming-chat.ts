@@ -2,12 +2,36 @@
 
 import { useCallback, useRef, useState } from "react";
 import { toast } from "sonner";
-import { api, ApiError, type ChatMessage, type ChatStreamFrame } from "@/lib/api/client";
+import {
+  api,
+  ApiError,
+  type ChatMessage,
+  type ChatStreamFrame,
+  type ChatToolCallFrame,
+  type ChatToolResultFrame,
+} from "@/lib/api/client";
+import { usePageState } from "@/contexts/page-state-context";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
+export interface ChatToolInvocation {
+  id: string;
+  name: string;
+  label: string;
+  status: "pending" | "done";
+  preview?: string;
+}
+
+/**
+ * UI-side chat message — wire `ChatMessage` plus optional `toolCalls`
+ * collected from the v2 SSE stream (additive frames the v1 endpoint never emits).
+ */
+export interface ChatUiMessage extends ChatMessage {
+  toolCalls?: ChatToolInvocation[];
+}
+
 export interface UseStreamingChatReturn {
-  messages: ChatMessage[];
+  messages: ChatUiMessage[];
   isStreaming: boolean;
   /** true while streaming OR during a post-429 cooldown */
   isDisabled: boolean;
@@ -18,10 +42,7 @@ export interface UseStreamingChatReturn {
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
-/** Narrow a raw ChatStreamFrame discriminated union into its variant. */
-function isDeltaFrame(
-  frame: ChatStreamFrame,
-): frame is { delta: string } {
+function isDeltaFrame(frame: ChatStreamFrame): frame is { delta: string } {
   return "delta" in frame;
 }
 
@@ -31,8 +52,30 @@ function isDoneFrame(
   return "done" in frame && frame.done === true;
 }
 
-function isErrorFrame(frame: ChatStreamFrame): frame is { error: string } {
+function isErrorFrame(frame: ChatStreamFrame): frame is { error: string; code?: string } {
   return "error" in frame;
+}
+
+function isToolCallFrame(
+  frame: ChatStreamFrame,
+): frame is { tool_call: ChatToolCallFrame } {
+  return "tool_call" in frame;
+}
+
+function isToolResultFrame(
+  frame: ChatStreamFrame,
+): frame is { tool_result: ChatToolResultFrame } {
+  return "tool_result" in frame;
+}
+
+/**
+ * CJK ve diğer Türkçe/Latin dışı script bloklarını delta'dan temizler.
+ * Modelin yanlışlıkla Japonca/Çince karakter üretmesine karşı güvenlik ağı.
+ * Unicode aralıkları: CJK Unified Ideographs, Hiragana, Katakana, CJK Compatibility vb.
+ */
+function sanitizeDelta(text: string): string {
+  // eslint-disable-next-line no-control-regex
+  return text.replace(/[⺀-⿿　-鿿豈-﫿︰-﹏＀-￯]/g, "");
 }
 
 /** Read the Turkish `detail` string from a FastAPI error body, falling back to a default. */
@@ -51,17 +94,14 @@ function extractDetail(body: unknown, fallback: string): string {
 // ─── Hook ─────────────────────────────────────────────────────────────────────
 
 export function useStreamingChat(): UseStreamingChatReturn {
-  const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const { chatMessages: messages, setChatMessages: setMessages } = usePageState();
   const [isStreaming, setIsStreaming] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  // Timestamp (ms) until which the input should remain disabled after a 429
   const [disabledUntil, setDisabledUntil] = useState<number | null>(null);
 
-  // Ref to allow send() to access the latest messages without closure staleness
-  const messagesRef = useRef<ChatMessage[]>(messages);
+  const messagesRef = useRef<ChatUiMessage[]>(messages);
   messagesRef.current = messages;
 
-  // Re-enable after a 429 cooldown
   const cooldownTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const isDisabled =
@@ -75,41 +115,81 @@ export function useStreamingChat(): UseStreamingChatReturn {
 
     setError(null);
 
-    // Optimistically add the user message and an empty assistant placeholder
-    const userMessage: ChatMessage = { role: "user", content: trimmed };
-    const assistantPlaceholder: ChatMessage = { role: "assistant", content: "" };
+    const userMessage: ChatUiMessage = { role: "user", content: trimmed };
+    const assistantPlaceholder: ChatUiMessage = { role: "assistant", content: "" };
 
     const nextMessages = [...messagesRef.current, userMessage, assistantPlaceholder];
     setMessages(nextMessages);
-
     setIsStreaming(true);
 
-    // The payload sent to the backend excludes the empty assistant placeholder
-    const payload: ChatMessage[] = [...messagesRef.current, userMessage];
+    // Backend payload must match wire-format ChatMessage[] (strip toolCalls)
+    const payload: ChatMessage[] = [...messagesRef.current, userMessage].map(
+      ({ role, content }) => ({ role, content }),
+    );
 
-    // Fire-and-forget async IIFE so the hook stays synchronous
     void (async () => {
       try {
-        const stream = api.chat.stream(payload);
+        const stream = api.chat.streamV2(payload);
 
         for await (const frame of stream) {
           if (isDeltaFrame(frame)) {
-            // Append delta to the last (assistant) message
+            const clean = sanitizeDelta(frame.delta);
+            if (!clean) continue;
             setMessages((prev) => {
               const updated = [...prev];
               const last = updated[updated.length - 1];
               if (last && last.role === "assistant") {
                 updated[updated.length - 1] = {
                   ...last,
-                  content: last.content + frame.delta,
+                  content: last.content + clean,
+                };
+              }
+              return updated;
+            });
+          } else if (isToolCallFrame(frame)) {
+            const tc = frame.tool_call;
+            setMessages((prev) => {
+              const updated = [...prev];
+              const last = updated[updated.length - 1];
+              if (last && last.role === "assistant") {
+                const existing = last.toolCalls ?? [];
+                // Aynı ID'li tool call zaten varsa ekleme
+                if (existing.some((t) => t.id === tc.id)) return prev;
+                updated[updated.length - 1] = {
+                  ...last,
+                  toolCalls: [
+                    ...existing,
+                    {
+                      id: tc.id,
+                      name: tc.name,
+                      label: tc.label,
+                      status: "pending",
+                    },
+                  ],
+                };
+              }
+              return updated;
+            });
+          } else if (isToolResultFrame(frame)) {
+            const tr = frame.tool_result;
+            setMessages((prev) => {
+              const updated = [...prev];
+              const last = updated[updated.length - 1];
+              if (last && last.role === "assistant" && last.toolCalls) {
+                updated[updated.length - 1] = {
+                  ...last,
+                  toolCalls: last.toolCalls.map((tc) =>
+                    tc.id === tr.id
+                      ? { ...tc, status: "done", preview: tr.preview }
+                      : tc,
+                  ),
                 };
               }
               return updated;
             });
           } else if (isDoneFrame(frame)) {
-            // Stream finished cleanly — nothing extra needed; break handled by generator
+            // Stream finished cleanly
           } else if (isErrorFrame(frame)) {
-            // Mid-stream error: surface as toast, leave partial content in place
             const msg = frame.error;
             setError(msg);
             toast.error(msg);
@@ -125,8 +205,6 @@ export function useStreamingChat(): UseStreamingChatReturn {
             );
             setError(msg);
             toast.error(msg);
-
-            // Disable input for 2 seconds
             const until = Date.now() + 2_000;
             setDisabledUntil(until);
             if (cooldownTimer.current) clearTimeout(cooldownTimer.current);
@@ -150,7 +228,6 @@ export function useStreamingChat(): UseStreamingChatReturn {
             toast.error(msg);
           }
 
-          // Pop the empty assistant placeholder if nothing was streamed
           setMessages((prev) => {
             const last = prev[prev.length - 1];
             if (last && last.role === "assistant" && last.content === "") {
@@ -159,7 +236,6 @@ export function useStreamingChat(): UseStreamingChatReturn {
             return prev;
           });
         } else {
-          // Non-ApiError (e.g. AbortError from signal) — silently discard
           setMessages((prev) => {
             const last = prev[prev.length - 1];
             if (last && last.role === "assistant" && last.content === "") {
@@ -177,7 +253,7 @@ export function useStreamingChat(): UseStreamingChatReturn {
   const clear = useCallback(() => {
     setMessages([]);
     setError(null);
-  }, []);
+  }, [setMessages]);
 
   return {
     messages,

@@ -83,12 +83,20 @@ def _format_tl(cents: int) -> str:
 # ---------------------------------------------------------------------------
 
 
-async def _compute_cache_key(db: AsyncSession, date_utc: str) -> str:
+async def _compute_cache_key(db: AsyncSession, date_utc: str, profile_id: int) -> str:
     """Compute the cache key from cheap index-lookup aggregates."""
-    max_order_id_row = await db.execute(select(func.max(Order.id)))
-    max_review_id_row = await db.execute(select(func.max(Review.id)))
-    max_return_id_row = await db.execute(select(func.max(ReturnItem.id)))
-    products_count_row = await db.execute(select(func.count()).select_from(Product))
+    max_order_id_row = await db.execute(
+        select(func.max(Order.id)).where(Order.business_profile_id == profile_id)
+    )
+    max_review_id_row = await db.execute(
+        select(func.max(Review.id)).where(Review.business_profile_id == profile_id)
+    )
+    max_return_id_row = await db.execute(
+        select(func.max(ReturnItem.id)).where(ReturnItem.business_profile_id == profile_id)
+    )
+    products_count_row = await db.execute(
+        select(func.count()).select_from(Product).where(Product.business_profile_id == profile_id)
+    )
 
     max_order_id = max_order_id_row.scalar_one_or_none()
     max_review_id = max_review_id_row.scalar_one_or_none()
@@ -96,7 +104,8 @@ async def _compute_cache_key(db: AsyncSession, date_utc: str) -> str:
     products_count = products_count_row.scalar_one()
 
     raw = (
-        f"{max_order_id if max_order_id is not None else 'none'}"
+        f"{profile_id}"
+        f":{max_order_id if max_order_id is not None else 'none'}"
         f":{max_review_id if max_review_id is not None else 'none'}"
         f":{max_return_id if max_return_id is not None else 'none'}"
         f":{products_count}"
@@ -110,7 +119,7 @@ async def _compute_cache_key(db: AsyncSession, date_utc: str) -> str:
 # ---------------------------------------------------------------------------
 
 
-async def _assemble_text(db: AsyncSession, now_utc: datetime) -> str:  # noqa: PLR0914
+async def _assemble_text(db: AsyncSession, now_utc: datetime, profile_id: int) -> str:  # noqa: PLR0914
     """Run the DB queries and render the Turkish bullet block."""
     seven_days_ago = now_utc - timedelta(days=7)
     lines: list[str] = []
@@ -121,7 +130,7 @@ async def _assemble_text(db: AsyncSession, now_utc: datetime) -> str:  # noqa: P
     # ------------------------------------------------------------------
     top_products_result = await db.execute(
         select(Product)
-        .where(Product.is_active == True)  # noqa: E712
+        .where(Product.is_active == True, Product.business_profile_id == profile_id)  # noqa: E712
         .order_by(
             Product.stock_quantity.desc(),
             Product.is_bestseller.desc(),
@@ -132,14 +141,16 @@ async def _assemble_text(db: AsyncSession, now_utc: datetime) -> str:  # noqa: P
     top_products = top_products_result.scalars().all()
 
     active_count_result = await db.execute(
-        select(func.count()).select_from(Product).where(Product.is_active == True)  # noqa: E712
+        select(func.count()).select_from(Product).where(
+            Product.is_active == True, Product.business_profile_id == profile_id  # noqa: E712
+        )
     )
     active_count = active_count_result.scalar_one()
 
     low_stock_count_result = await db.execute(
         select(func.count())
         .select_from(Product)
-        .where(Product.is_active == True, Product.stock_quantity < 15)  # noqa: E712
+        .where(Product.is_active == True, Product.business_profile_id == profile_id, Product.stock_quantity < 15)  # noqa: E712
     )
     low_stock_count = low_stock_count_result.scalar_one()
 
@@ -163,7 +174,7 @@ async def _assemble_text(db: AsyncSession, now_utc: datetime) -> str:  # noqa: P
     recent_orders_result = await db.execute(
         select(func.count(), func.sum(Order.total_cents))
         .select_from(Order)
-        .where(Order.order_date >= seven_days_ago)
+        .where(Order.order_date >= seven_days_ago, Order.business_profile_id == profile_id)
     )
     recent_row = recent_orders_result.one()
     recent_count = recent_row[0] or 0
@@ -180,7 +191,7 @@ async def _assemble_text(db: AsyncSession, now_utc: datetime) -> str:  # noqa: P
             select(Product.code, Product.name, func.sum(OrderItem.quantity).label("qty"))
             .join(OrderItem, OrderItem.product_id == Product.id)
             .join(Order, Order.id == OrderItem.order_id)
-            .where(Order.order_date >= seven_days_ago)
+            .where(Order.order_date >= seven_days_ago, Order.business_profile_id == profile_id)
             .group_by(Product.id, Product.code, Product.name)
             .order_by(func.sum(OrderItem.quantity).desc())
             .limit(1)
@@ -197,7 +208,9 @@ async def _assemble_text(db: AsyncSession, now_utc: datetime) -> str:  # noqa: P
     lines.append("\nYORUM ÖZETİ:")
 
     review_agg_result = await db.execute(
-        select(func.count(), func.avg(Review.rating)).select_from(Review)
+        select(func.count(), func.avg(Review.rating)).select_from(Review).where(
+            Review.business_profile_id == profile_id
+        )
     )
     review_agg = review_agg_result.one()
     total_reviews = review_agg[0] or 0
@@ -212,6 +225,7 @@ async def _assemble_text(db: AsyncSession, now_utc: datetime) -> str:  # noqa: P
         # Sentiment distribution — Turkish literals per memory turkish-statuses-as-strings
         sent_result = await db.execute(
             select(Review.sentiment, func.count().label("cnt"))
+            .where(Review.business_profile_id == profile_id)
             .group_by(Review.sentiment)
         )
         sent_rows = sent_result.all()
@@ -223,11 +237,10 @@ async def _assemble_text(db: AsyncSession, now_utc: datetime) -> str:  # noqa: P
         if total_reviews > 0:
             pct_poz = round(pozitif / total_reviews * 100)
             pct_neg = round(negatif / total_reviews * 100)
-            pct_notr = 100 - pct_poz - pct_neg
         else:
-            pct_poz = pct_neg = pct_notr = 0
+            pct_poz = pct_neg = 0
         lines.append(
-            f"- Duygu dağılımı: %{pct_poz} pozitif, %{pct_neg} negatif, %{pct_notr} nötr"
+            f"- Duygu dağılımı: %{pct_poz} pozitif, %{pct_neg} negatif, %{100 - pct_poz - pct_neg} nötr"
         )
 
     # ------------------------------------------------------------------
@@ -235,7 +248,9 @@ async def _assemble_text(db: AsyncSession, now_utc: datetime) -> str:  # noqa: P
     # ------------------------------------------------------------------
     lines.append("\nİADE ÖZETİ:")
 
-    return_count_result = await db.execute(select(func.count()).select_from(ReturnItem))
+    return_count_result = await db.execute(
+        select(func.count()).select_from(ReturnItem).where(ReturnItem.business_profile_id == profile_id)
+    )
     total_returns = return_count_result.scalar_one()
 
     if total_returns == 0:
@@ -245,6 +260,7 @@ async def _assemble_text(db: AsyncSession, now_utc: datetime) -> str:  # noqa: P
 
         top_reason_result = await db.execute(
             select(ReturnItem.reason_code, func.count().label("cnt"))
+            .where(ReturnItem.business_profile_id == profile_id)
             .group_by(ReturnItem.reason_code)
             .order_by(func.count().desc())
             .limit(1)
@@ -268,7 +284,7 @@ async def _assemble_text(db: AsyncSession, now_utc: datetime) -> str:  # noqa: P
 # ---------------------------------------------------------------------------
 
 
-async def build_business_context(db: AsyncSession) -> BusinessContext:
+async def build_business_context(db: AsyncSession, profile_id: int = 1) -> BusinessContext:
     """Return a ``BusinessContext`` with the Turkish bullet-block and its cache key.
 
     Checks the in-process LRU cache first. On miss, queries the DB and caches
@@ -278,7 +294,7 @@ async def build_business_context(db: AsyncSession) -> BusinessContext:
     now_utc = datetime.now(UTC)
     date_utc = now_utc.date().isoformat()
 
-    cache_key = await _compute_cache_key(db, date_utc)
+    cache_key = await _compute_cache_key(db, date_utc, profile_id)
 
     if cache_key in _cache:
         _cache.move_to_end(cache_key)  # refresh LRU position
@@ -286,7 +302,7 @@ async def build_business_context(db: AsyncSession) -> BusinessContext:
         return _cache[cache_key]
 
     log.debug("business_context.cache_miss", cache_key=cache_key[:8])
-    text = await _assemble_text(db, now_utc)
+    text = await _assemble_text(db, now_utc, profile_id)
     ctx = BusinessContext(text=text, cache_key=cache_key)
 
     _cache[cache_key] = ctx

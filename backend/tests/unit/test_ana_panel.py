@@ -17,115 +17,156 @@ from app.services.ana_panel import _compute_bereket
 
 
 class TestBereketSkorMath:
-    """Verify the weighted Bereket Skoru formula with known inputs."""
+    """Verify the weighted Bereket Skoru formula with known inputs.
 
-    def test_finans_skor_capped_at_100(self):
-        """nakit_omru_gun >= 67 should push finans_skor to exactly 100."""
-        result = _compute_bereket(
-            nakit_omru_gun=90,
-            kritik_stok_sayisi=0,
-            iade_orani=0.0,
-            ortalama_sepet_tl=300.0,
-            toplam_satis_adedi=100,
-        )
-        assert result.finans == 100.0
+    New algorithm (v2):
+      finans    = min(100, nakit*0.7 + margin_score*0.3)  where margin_score=profit_margin*400
+      operasyon = max(0, 100 - kritik*10)                 (floor removed)
+      buyume    = min(100, (sepet/target)*50 + (siparis/target)*50)  sector-aware
+      musteri   = max(0, rating_score*0.6 + (100-iade*8)*0.4)
+    """
 
-    def test_finans_skor_proportional(self):
-        """nakit_omru_gun=30 → finans_skor = 30 * 1.5 = 45.0."""
-        result = _compute_bereket(
-            nakit_omru_gun=30,
-            kritik_stok_sayisi=0,
-            iade_orani=0.0,
-            ortalama_sepet_tl=150.0,
-            toplam_satis_adedi=20,
-        )
-        assert result.finans == 45.0
+    # Sensible defaults for parameters not under test in each case
+    _DEFAULTS: dict = dict(
+        profit_margin=0.25,   # 25% margin → margin_score=100
+        ortalama_rating=4.0,  # 4/5 → rating_score=80
+        profile_id=1,
+    )
 
-    def test_operasyon_skor_floor_at_20(self):
-        """With 12 critical-stock products: 100 - 12*7 = 16 → floored to 20."""
-        result = _compute_bereket(
-            nakit_omru_gun=30,
-            kritik_stok_sayisi=12,
-            iade_orani=0.0,
-            ortalama_sepet_tl=150.0,
-            toplam_satis_adedi=20,
+    def _call(self, **kw):
+        params = {**self._DEFAULTS, **kw}
+        return _compute_bereket(**params)
+
+    # ── Finans ────────────────────────────────────────────────────────────────
+
+    def test_finans_skor_formula(self):
+        """nakit=40, margin=0.25 → finans = 40*0.7 + 100*0.3 = 58."""
+        result = self._call(
+            nakit_omru_gun=40, kritik_stok_sayisi=0, iade_orani=0.0,
+            ortalama_sepet_tl=150.0, toplam_satis_adedi=20,
         )
-        assert result.operasyon == 20.0
+        assert result.finans == pytest.approx(58.0, abs=0.01)
+
+    def test_finans_skor_cap(self):
+        """finans_skor never exceeds 100 even with extreme inputs."""
+        result = self._call(
+            nakit_omru_gun=90, kritik_stok_sayisi=0, iade_orani=0.0,
+            ortalama_sepet_tl=300.0, toplam_satis_adedi=100,
+            profit_margin=1.0,
+        )
+        assert result.finans <= 100.0
+
+    def test_finans_skor_zero_margin(self):
+        """With 0% margin, finans = nakit*0.7 only (no margin contribution)."""
+        result = self._call(
+            nakit_omru_gun=50, kritik_stok_sayisi=0, iade_orani=0.0,
+            ortalama_sepet_tl=150.0, toplam_satis_adedi=20,
+            profit_margin=0.0,
+        )
+        assert result.finans == pytest.approx(35.0, abs=0.01)  # 50*0.7
+
+    # ── Operasyon ─────────────────────────────────────────────────────────────
 
     def test_operasyon_skor_normal(self):
-        """With 5 critical-stock products: 100 - 5*7 = 65."""
-        result = _compute_bereket(
-            nakit_omru_gun=30,
-            kritik_stok_sayisi=5,
-            iade_orani=0.0,
-            ortalama_sepet_tl=150.0,
-            toplam_satis_adedi=20,
+        """5 critical-stock products: 100 - 5*10 = 50."""
+        result = self._call(
+            nakit_omru_gun=30, kritik_stok_sayisi=5, iade_orani=0.0,
+            ortalama_sepet_tl=150.0, toplam_satis_adedi=20,
         )
-        assert result.operasyon == 65.0
+        assert result.operasyon == 50.0
 
-    def test_musteri_skor_floor_at_10(self):
-        """With iade_orani=12.0: 100 - 12*8 = 4 → floored to 10."""
-        result = _compute_bereket(
-            nakit_omru_gun=30,
-            kritik_stok_sayisi=0,
-            iade_orani=12.0,
-            ortalama_sepet_tl=150.0,
-            toplam_satis_adedi=20,
+    def test_operasyon_skor_zero_floor(self):
+        """10 critical-stock products: 100 - 100 = 0 (new hard floor is 0)."""
+        result = self._call(
+            nakit_omru_gun=30, kritik_stok_sayisi=10, iade_orani=0.0,
+            ortalama_sepet_tl=150.0, toplam_satis_adedi=20,
         )
-        assert result.musteri == 10.0
+        assert result.operasyon == 0.0
 
-    def test_musteri_skor_normal(self):
-        """With iade_orani=5.0: 100 - 5*8 = 60."""
-        result = _compute_bereket(
-            nakit_omru_gun=30,
-            kritik_stok_sayisi=0,
-            iade_orani=5.0,
-            ortalama_sepet_tl=150.0,
-            toplam_satis_adedi=20,
+    def test_operasyon_old_floor_removed(self):
+        """Old floor of 20 is gone — 12 critical products yields 0, not 20."""
+        result = self._call(
+            nakit_omru_gun=30, kritik_stok_sayisi=12, iade_orani=0.0,
+            ortalama_sepet_tl=150.0, toplam_satis_adedi=20,
         )
-        assert result.musteri == 60.0
+        assert result.operasyon == 0.0
+
+    # ── Müşteri ───────────────────────────────────────────────────────────────
+
+    def test_musteri_skor_with_rating(self):
+        """rating=4.0, iade=0 → musteri = 80*0.6 + 100*0.4 = 88."""
+        result = self._call(
+            nakit_omru_gun=30, kritik_stok_sayisi=0, iade_orani=0.0,
+            ortalama_sepet_tl=150.0, toplam_satis_adedi=20,
+            ortalama_rating=4.0,
+        )
+        assert result.musteri == pytest.approx(88.0, abs=0.01)
+
+    def test_musteri_skor_old_floor_removed(self):
+        """Old floor of 10 is gone — zero rating + high returns → musteri ≈ 0."""
+        result = self._call(
+            nakit_omru_gun=30, kritik_stok_sayisi=0, iade_orani=12.5,
+            ortalama_sepet_tl=150.0, toplam_satis_adedi=20,
+            ortalama_rating=0.0,
+        )
+        assert result.musteri == pytest.approx(0.0, abs=0.01)
+
+    # ── Büyüme ────────────────────────────────────────────────────────────────
+
+    def test_buyume_skor_elektronik_target(self):
+        """profile_id=2: basket_target=1500, order_target=60. 50% attainment → 50."""
+        result = self._call(
+            nakit_omru_gun=30, kritik_stok_sayisi=0, iade_orani=0.0,
+            ortalama_sepet_tl=750.0, toplam_satis_adedi=30,
+            profile_id=2,
+        )
+        assert result.buyume == pytest.approx(50.0, abs=0.01)
+
+    def test_buyume_skor_default_target(self):
+        """profile_id=1: basket_target=150, order_target=20. Full attainment → 100."""
+        result = self._call(
+            nakit_omru_gun=30, kritik_stok_sayisi=0, iade_orani=0.0,
+            ortalama_sepet_tl=150.0, toplam_satis_adedi=20,
+        )
+        assert result.buyume == 100.0
 
     def test_buyume_skor_capped_at_100(self):
         """Very high basket + count should cap buyume_skor at 100."""
-        result = _compute_bereket(
-            nakit_omru_gun=30,
-            kritik_stok_sayisi=0,
-            iade_orani=0.0,
-            ortalama_sepet_tl=10_000.0,
-            toplam_satis_adedi=10_000,
+        result = self._call(
+            nakit_omru_gun=30, kritik_stok_sayisi=0, iade_orani=0.0,
+            ortalama_sepet_tl=10_000.0, toplam_satis_adedi=10_000,
         )
         assert result.buyume == 100.0
+
+    # ── Genel ─────────────────────────────────────────────────────────────────
 
     def test_genel_skor_weights(self):
-        """Verify the genel skor matches the hand-calculated weighted sum."""
-        # Use inputs that produce round sub-scores:
-        #   finans    = min(100, 40*1.5) = 60.0
-        #   operasyon = max(20, 100-0*7) = 100.0
-        #   musteri   = max(10, 100-0*8) = 100.0
-        #   buyume    = min(100, (150/150)*50 + (20/20)*50) = 100.0
-        # genel = 60*0.35 + 100*0.30 + 100*0.20 + 100*0.15
-        #       = 21 + 30 + 20 + 15 = 86.0
-        result = _compute_bereket(
-            nakit_omru_gun=40,
-            kritik_stok_sayisi=0,
-            iade_orani=0.0,
-            ortalama_sepet_tl=150.0,
-            toplam_satis_adedi=20,
+        """Verify genel = 35%*finans + 30%*operasyon + 20%*musteri + 15%*buyume.
+
+        Hand-computed with:
+          nakit=40, margin=0.25 → finans = 40*0.7+100*0.3 = 58.0
+          kritik=0              → operasyon = 100.0
+          rating=5.0, iade=0    → musteri = 100*0.6+100*0.4 = 100.0
+          sepet=150, siparis=20 → buyume = 100.0
+          genel = 58*0.35 + 100*0.30 + 100*0.20 + 100*0.15 = 85.3
+        """
+        result = self._call(
+            nakit_omru_gun=40, kritik_stok_sayisi=0, iade_orani=0.0,
+            ortalama_sepet_tl=150.0, toplam_satis_adedi=20,
+            profit_margin=0.25, ortalama_rating=5.0,
         )
-        assert result.finans == 60.0
+        assert result.finans == pytest.approx(58.0, abs=0.01)
         assert result.operasyon == 100.0
-        assert result.musteri == 100.0
+        assert result.musteri == pytest.approx(100.0, abs=0.01)
         assert result.buyume == 100.0
-        assert result.genel == pytest.approx(86.0, abs=0.01)
+        expected = 58.0 * 0.35 + 100.0 * 0.30 + 100.0 * 0.20 + 100.0 * 0.15
+        assert result.genel == pytest.approx(expected, abs=0.01)
 
     def test_all_fields_present(self):
-        """BereketSkoru has all five expected fields."""
-        result = _compute_bereket(
-            nakit_omru_gun=30,
-            kritik_stok_sayisi=3,
-            iade_orani=4.0,
-            ortalama_sepet_tl=120.0,
-            toplam_satis_adedi=50,
+        """BereketSkoru has all five expected float fields."""
+        result = self._call(
+            nakit_omru_gun=30, kritik_stok_sayisi=3, iade_orani=4.0,
+            ortalama_sepet_tl=120.0, toplam_satis_adedi=50,
         )
         for field in ("finans", "operasyon", "musteri", "buyume", "genel"):
             assert hasattr(result, field), f"Missing field: {field}"

@@ -12,6 +12,7 @@ import {
 import { useQuery } from "@tanstack/react-query";
 import { api } from "@/lib/api/client";
 import { formatTRY } from "@/lib/utils";
+import { useActiveProfile } from "@/contexts/business-profile-context";
 
 export interface SalesTrendChartProps {
   isLoading?: boolean;
@@ -68,8 +69,9 @@ function CustomTooltip({ active, payload, label }: CustomTooltipProps) {
 }
 
 export function SalesTrendChart({ isLoading: externalLoading }: SalesTrendChartProps) {
+  const { activeProfileId } = useActiveProfile();
   const { data, isLoading: queryLoading, isError } = useQuery({
-    queryKey: ["analytics"],
+    queryKey: ["analytics", activeProfileId],
     queryFn: () => api.analytics.get(),
     staleTime: 60_000,
   });

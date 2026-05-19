@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import {
   BarChart,
   Bar,
@@ -29,19 +30,15 @@ interface ChartEntry {
   priceDiffCents: number;
 }
 
-interface CustomTooltipProps {
-  active?: boolean;
-  payload?: Array<{ payload: ChartEntry }>;
-}
-
-function CustomTooltip({ active, payload }: CustomTooltipProps) {
-  if (!active || !payload || payload.length === 0) return null;
-  const entry = payload[0]!.payload;
+function CustomTooltip({ entry }: { entry: ChartEntry }) {
   return (
     <div className="rounded-lg border border-border bg-card px-3 py-2 text-sm shadow-md">
       <p className="font-semibold text-foreground">{entry.name}</p>
       <p className="text-muted-foreground">
-        Fiyat: <span className="font-mono text-foreground">{formatTRY(entry.price * 100)}</span>
+        Fiyat:{" "}
+        <span className="font-mono text-foreground">
+          {formatTRY(entry.price * 100)}
+        </span>
       </p>
       {entry.rating !== null && (
         <p className="text-muted-foreground">
@@ -57,18 +54,20 @@ function CustomTooltip({ active, payload }: CustomTooltipProps) {
 
 function PriceDiffBadge({ priceDiffCents }: { priceDiffCents: number }) {
   if (priceDiffCents === 0) return null;
-  const isCheaper = priceDiffCents > 0;
+  // price_diff = rakip_fiyat - bizim_fiyat
+  // > 0 → rakip daha pahalı → biz daha ucuzuz
+  const weAreCheaper = priceDiffCents > 0;
   const absDiff = Math.abs(priceDiffCents);
   return (
     <span
       className={cn(
         "inline-block rounded px-1.5 py-0.5 text-[10px] font-semibold leading-tight",
-        isCheaper
+        weAreCheaper
           ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300"
           : "bg-red-50 text-red-700 dark:bg-red-950 dark:text-red-300",
       )}
     >
-      {formatTRY(absDiff)} {isCheaper ? "daha ucuz" : "daha pahalı"}
+      {formatTRY(absDiff)} {weAreCheaper ? "Rakipten Ucuz" : "Rakipten Pahalı"}
     </span>
   );
 }
@@ -92,6 +91,11 @@ function StarRating({ rating }: { rating: number }) {
 
 export function ComparisonChart({ result }: ComparisonChartProps) {
   const { our_product, competitors } = result;
+
+  // Hover'lanan çubuğun verisini tutan state.
+  // Bar.onMouseEnter(data) Recharts'tan gelen dinamik data nesnesidir —
+  // chartData[0] gibi sabit bir indeks değil, her bar için ayrı tetiklenir.
+  const [hoveredEntry, setHoveredEntry] = useState<ChartEntry | null>(null);
 
   const chartData: ChartEntry[] = [
     {
@@ -143,8 +147,25 @@ export function ComparisonChart({ result }: ComparisonChartProps) {
               tickLine={false}
               width={56}
             />
-            <Tooltip content={<CustomTooltip />} />
-            <Bar dataKey="price" radius={[4, 4, 0, 0]}>
+            {/*
+              Tooltip animasyonu kapalı — animasyon açıkken Recharts
+              önceki payload'ı fade-out süresi boyunca tutarak stale
+              veri gösteriyor. İçerik, hoveredEntry state'inden okunur;
+              bu state Bar.onMouseEnter ile her bar geçişinde güncellenir.
+            */}
+            <Tooltip
+              isAnimationActive={false}
+              content={({ active }) => {
+                if (!active || !hoveredEntry) return null;
+                return <CustomTooltip entry={hoveredEntry} />;
+              }}
+            />
+            <Bar
+              dataKey="price"
+              radius={[4, 4, 0, 0]}
+              onMouseEnter={(data) => setHoveredEntry(data as unknown as ChartEntry)}
+              onMouseLeave={() => setHoveredEntry(null)}
+            >
               {chartData.map((entry, index) => (
                 <Cell
                   key={`cell-${index}`}
@@ -163,7 +184,10 @@ export function ComparisonChart({ result }: ComparisonChartProps) {
         {/* Diff badges row */}
         <div className="mt-3 flex flex-wrap gap-2">
           {competitors.map((c) => (
-            <div key={c.id} className="flex items-center gap-1.5 text-xs text-muted-foreground">
+            <div
+              key={c.id}
+              className="flex items-center gap-1.5 text-xs text-muted-foreground"
+            >
               <span>{sourceSiteLabel(c.source_site)}:</span>
               <PriceDiffBadge priceDiffCents={c.price_diff_cents} />
             </div>

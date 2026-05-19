@@ -18,6 +18,11 @@ class Review(Base):
     __tablename__ = "reviews"
 
     id: Mapped[int] = mapped_column(BigIntPK, primary_key=True, autoincrement=True)
+    business_profile_id: Mapped[int] = mapped_column(
+        sa.BigInteger,
+        sa.ForeignKey("business_profiles.id"),
+        nullable=False,
+    )
     # external_id: unique index in __table_args__
     external_id: Mapped[str] = mapped_column(sa.String(32), nullable=False, unique=True)
     # product_id, rating, sentiment, date: indexes in __table_args__
@@ -38,6 +43,9 @@ class Review(Base):
     helpful_votes: Mapped[int] = mapped_column(sa.Integer, nullable=False, default=0)
     date: Mapped[datetime.date] = mapped_column(sa.Date, nullable=False)
     reply_from_seller: Mapped[str | None] = mapped_column(sa.Text, nullable=True)
+    complaint_category: Mapped[str | None] = mapped_column(
+        sa.String(20), nullable=True
+    )
 
     product: Mapped[Product] = relationship(back_populates="reviews")
 
@@ -47,6 +55,8 @@ class Review(Base):
         sa.Index("ix_reviews_rating", "rating"),
         sa.Index("ix_reviews_sentiment", "sentiment"),
         sa.Index("ix_reviews_date", "date"),
+        sa.Index("ix_reviews_complaint_category", "complaint_category"),
+        sa.Index("ix_reviews_business_profile_id", "business_profile_id"),
     )
 
     @property

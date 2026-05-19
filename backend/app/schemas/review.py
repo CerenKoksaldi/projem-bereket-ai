@@ -25,6 +25,7 @@ class ReviewRead(BaseModel):
     helpful_votes: int
     date: datetime.date
     reply_from_seller: str | None
+    complaint_category: str | None = None
 
 
 class ReviewFilterParams(BaseModel):

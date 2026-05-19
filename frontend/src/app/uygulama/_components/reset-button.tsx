@@ -13,7 +13,7 @@ export function ResetButton() {
     mutationFn: api.demo.reset,
     onSuccess: () => {
       toast.success("Demo verisi sıfırlandı.");
-      void queryClient.invalidateQueries({ queryKey: ["dashboard", "counts"] });
+      void queryClient.invalidateQueries();
     },
     onError: (err: unknown) => {
       if (err instanceof ApiError && err.status === 429) {
